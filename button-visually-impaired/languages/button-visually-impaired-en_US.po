@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Button visually impaired 2.4.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: isvek <bvi@isvek.ru>\n"
+"Language-Team: veks bvi@isvek.ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-09-01 18:45+0300\n"
+"PO-Revision-Date: 2026-09-20 19:55+030en_US\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-WPHeader: button-visually-impaired.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;Report-Msgid-Bugs-To:\n"
+"X-Loco-Version: 2.5.3; wp-5.8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: src/php/Admin/Admin.php:111
+msgid "Внешний вид версии сайта для слабовидящих"
+msgstr "The appearance of the version of the site for the visually impaired"
+
+#: src/php/Admin/Admin.php:116
+msgid "Плагин активен"
+msgstr "Plugin is active"
+
+#: src/php/Admin/Admin.php:118
+#: src/php/Admin/Admin.php:177
+#: src/php/Admin/Admin.php:184
+#: src/php/Admin/Admin.php:197
+#: src/php/Admin/Admin.php:204
+#: src/php/Admin/Admin.php:211
+#: src/php/Admin/Admin.php:225
+msgid "Нет"
+msgstr "No"
+
+#: src/php/Admin/Admin.php:118
+#: src/php/Admin/Admin.php:177
+#: src/php/Admin/Admin.php:184
+#: src/php/Admin/Admin.php:197
+#: src/php/Admin/Admin.php:204
+#: src/php/Admin/Admin.php:211
+#: src/php/Admin/Admin.php:225
+msgid "Да"
+msgstr "Yes"
+
+#: src/php/Admin/Admin.php:122
+msgid "Цветовая гамма"
+msgstr "Color spectrum"
+
+#: src/php/Admin/Admin.php:125
+msgid "Белым по черному"
+msgstr "White on black"
+
+#: src/php/Admin/Admin.php:126
+msgid "Черным по белому"
+msgstr "Black on white"
+
+#: src/php/Admin/Admin.php:127
+msgid "Темно-синим по голубому"
+msgstr "Dark blue on blue"
+
+#: src/php/Admin/Admin.php:128
+msgid "Коричневым по бежевому"
+msgstr "Brown on beige"
+
+#: src/php/Admin/Admin.php:129
+msgid "Зеленым по темно-коричневому"
+msgstr "Green on dark brown"
+
+#: src/php/Admin/Admin.php:134
+msgid "Размер шрифта"
+msgstr "Font size"
+
+#: src/php/Admin/Admin.php:136
+msgid "Значение в пикселях."
+msgstr "The value is in pixels."
+
+#: src/php/Admin/Admin.php:141
+msgid "Шрифт"
+msgstr "Font"
+
+#: src/php/Admin/Admin.php:144
+msgid "Без засечек - Arial"
+msgstr "Sans Serif - Arial"
+
+#: src/php/Admin/Admin.php:145
+msgid "С засечками - Times New Roman"
+msgstr "Serif - Times New Roman"
+
+#: src/php/Admin/Admin.php:150
+msgid "Межбуквенный интервал"
+msgstr "Letter spacing"
+
+#: src/php/Admin/Admin.php:153
+#: src/php/Admin/Admin.php:160
+msgid "Одинарный"
+msgstr "Single"
+
+#: src/php/Admin/Admin.php:153
+#: src/php/Admin/Admin.php:160
+msgid "Полуторный"
+msgstr "One and a half"
+
+#: src/php/Admin/Admin.php:153
+#: src/php/Admin/Admin.php:160
+msgid "Двойной"
+msgstr "Double"
+
+#: src/php/Admin/Admin.php:157
+msgid "Междустрочный интервал"
+msgstr "Line spacing"
+
+#: src/php/Admin/Admin.php:164
+msgid "Адаптация изображений"
+msgstr "Adapting images"
+
+#: src/php/Admin/Admin.php:167
+msgid "Изображения включены"
+msgstr "Images enable"
+
+#: src/php/Admin/Admin.php:168
+msgid "Изображения отключены"
+msgstr "Images disabled"
+
+#: src/php/Admin/Admin.php:169
+msgid "Серая гамма"
+msgstr "Gray scale"
+
+#: src/php/Admin/Admin.php:174
+msgid "Включить перезагрузку страницы"
+msgstr "Enable page reload"
+
+#: src/php/Admin/Admin.php:176
+msgid "При переходе на обычную версию сайта текущая страница будет презагружена."
+msgstr "When switching to the regular version of the site, the current page will be reloaded."
+
+#: src/php/Admin/Admin.php:181
+msgid "Включить синтез речи"
+msgstr "Enable speech synthesis"
+
+#: src/php/Admin/Admin.php:183
+msgid "Синтезатор речи озвучит вслух изменения настроек отображения, которые произведёт пользователь."
+msgstr "The synthesizer will read aloud the changes to the display settings that the user will make."
+
+#: src/php/Admin/Admin.php:194
+msgid "Включить встроенные элементы"
+msgstr "Include inline elements"
+
+#: src/php/Admin/Admin.php:201
+msgid "Скрыть панель настроек плагина"
+msgstr "Hide plugin settings panel"
+
+#: src/php/Admin/Admin.php:208
+msgid "Зафиксировать панель настроек плагина в верхней части страницы"
+msgstr "Freeze the plugin settings panel to the top of the page"
+
+#: src/php/Admin/Admin.php:210
+msgid "Панель настроек плагина для пользователя будет зафиксирована в верхней части при прокрутке страницы."
+msgstr "The plugin settings panel for the user will be fixed at the top when scrolling down the page."
+
+#: src/php/Admin/Admin.php:215
+msgid "Язык панели"
+msgstr "Panel language"
+
+#: src/php/Admin/Admin.php:256
+msgid "Настройки"
+msgstr "Settings"
+
+#: templates/admin/html-admin-sidebar.php:16
+msgid "плагин доступности сайта для слабовидящих"
+msgstr "site accessibility plugin for visually impaired"
+
+#: templates/admin/html-admin-sidebar.php:30
+msgid "Полезные ссылки"
+msgstr "Useful links"
+
+#: templates/admin/html-admin-sidebar.php:35
+msgid "Документация"
+msgstr "Documentation"
+
+#: templates/admin/html-admin-sidebar.php:39
+msgid "Wordpress Форум"
+msgstr "Wordpress Forum"
+
+#: templates/admin/html-admin-sidebar.php:43
+msgid "Github Форум"
+msgstr "Github Forum"
+
+#: templates/admin/html-admin-sidebar.php:47
+msgid "Сделать пожертвование"
+msgstr "Make a donation"
+
+#: templates/admin/html-admin-sidebar.php:53
+msgid "Обратная связь"
+msgstr "Feedback"
+
+#: templates/admin/html-admin-sidebar.php:57
+msgid "Электронная почта"
+msgstr "Email"
+
+#: templates/admin/html-admin-sidebar.php:58
+msgid "Написать письмо"
+msgstr "Write a letter"
+
+#: templates/admin/html-admin-sidebar.php:61
+msgid "Форма обратной связи"
+msgstr "Feedback form"
+
+#: templates/admin/html-admin-sidebar.php:62
+msgid "Перейти"
+msgstr "Go to"
+
+#: src/php/Utils/Helper.php:215
+msgid "Версия сайта для слабовидящих"
+msgstr "Site version for visually impaired"
+
+#. Plugin Name of the plugin
+#: button-visually-impaired.php
+msgid "Button visually impaired"
+msgstr "Button visually impaired"
+
+#. Plugin URI of the plugin
+#: button-visually-impaired.php
+msgid "http://bvi.isvek.ru/"
+msgstr "http://bvi.isvek.ru/"
+
+#. Description of the plugin
+#: button-visually-impaired.php
+msgid "Button visually impaired — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей. Панель на сайте для слабовидящих дает возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи озвучит вслух изменения настроек. С помощью неё можно изменять функции сайта, которые удовлетворят потребностями людей с ограниченными возможностями."
+msgstr "Button visually impaired - is a plugin that automatically changes the visually impaired version of your site. The panel on the site for the visually impaired allows the color scheme of the site, font sizes, the synthesizer reads aloud settings changes. Thanks to it, you can use the functions of the site that meet the needs of people with disabilities."
+
+#. Author of the plugin
+#: button-visually-impaired.php
+msgid "Veks"
+msgstr "Veks"
+
+#. Author URI of the plugin
+#: button-visually-impaired.php
+msgid "https://github.com/veks"
+msgstr "https://github.com/veks"
+
+#: src/php/Admin/Admin.php:188
+msgid "Голос синтезатора речи"
+msgstr "Speech synthesizer voice"
+
+#: src/php/Admin/Admin.php:190
+msgid "Идентификатор (voiceURI) или имя голоса браузера. Оставьте пустым, чтобы голос выбирался автоматически по языку панели."
+msgstr "The voiceURI or name of a browser voice. Leave empty to pick the voice automatically by the panel language."
+
+#: src/php/Admin/Admin.php:217
+msgid "Язык интерфейса панели и голосовых сообщений."
+msgstr "Language of the panel interface and voice messages."
+
+#: src/php/Admin/Admin.php:222
+msgid "Показывать ссылку на bvi.isvek.ru"
+msgstr "Show the link to bvi.isvek.ru"
+
+#: src/php/Admin/Admin.php:224
+msgid "Ссылка на сайт плагина отображается в окне настроек панели."
+msgstr "The link to the plugin website is shown in the panel settings window."
+
+#: src/php/Widget/Widget.php:162
+msgid "Заголовок:"
+msgstr "Title:"
+
+#: templates/admin/html-admin-page-help.php:95
+msgid "Кнопка для слабовидящих"
+msgstr "Button for the visually impaired"
+
+#: src/php/Widget/Widget.php:168
+msgid "Текст кнопки:"
+msgstr "Button text:"
+
+#: src/php/Widget/Widget.php:175
+msgid "Цвет текста:"
+msgstr "Text color:"
+
+#: src/php/Widget/Widget.php:181
+msgid "Цвет фона:"
+msgstr "Background color:"
+
+#: src/php/Widget/Widget.php:155
+#: src/js/blocks/button/components/inspector-controls.js:32
+msgid "Показывать иконку"
+msgstr "Show icon"
+
+#: src/php/Widget/Widget.php:159
+#: src/js/blocks/button/components/inspector-controls.js:50
+msgid "Показывать текст"
+msgstr "Show text"
+
+#: src/php/Admin/Admin.php:264
+msgid "Инструкция и FAQ"
+msgstr "Instructions and FAQ"
+
+#: src/php/Admin/Admin.php:265
+msgid "Инструкция"
+msgstr "Instructions"
+
+#: templates/admin/html-admin-page-help.php:20
+msgid "Кнопка не отображается на сайте. Что проверить?"
+msgstr "The button is not shown on the site. What should I check?"
+
+#: templates/admin/html-admin-page-help.php:21
+msgid "Убедитесь, что в настройках выбрано «Плагин активен: Да» — пока плагин выключен, кнопка, шорткод и виджет ничего не выводят. Затем проверьте, что кнопка размещена (блок, шорткод или виджет в области темы) и очистите кеш сайта: плагины кеширования и CDN могут отдавать старую страницу."
+msgstr "Make sure “Plugin is active: Yes” is selected in the settings — while the plugin is off, the button, shortcode and widget output nothing. Then check that the button is placed (a block, a shortcode or a widget in a theme area) and clear the site cache: caching plugins and CDNs can serve an old page."
+
+#: templates/admin/html-admin-page-help.php:24
+msgid "Где изменить текст и цвет кнопки?"
+msgstr "Where can I change the button text and color?"
+
+#: templates/admin/html-admin-page-help.php:25
+msgid "У блока — в правой панели редактора (текст, иконка, цвет, шрифт, отступы, границы). У виджета — в его форме (заголовок, текст, цвета, показ иконки и текста). У шорткода — атрибуты text, icon, color и background, например [bvi text=\"Версия\" background=\"#1a237e\"]."
+msgstr "For the block — in the right editor panel (text, icon, color, font, spacing, borders). For the widget — in its form (title, text, colors, showing the icon and text). For the shortcode — the text, icon, color and background attributes, for example [bvi text=\"Version\" background=\"#1a237e\"]."
+
+#: templates/admin/html-admin-page-help.php:28
+msgid "Настройки на этой странице действуют для всех посетителей?"
+msgstr "Do the settings on this page apply to all visitors?"
+
+#: templates/admin/html-admin-page-help.php:29
+msgid "Это значения по умолчанию, с которыми панель открывается в первый раз. Посетитель может изменить их в панели (размер шрифта, цвета, изображения и т.д.), его выбор запоминается в его браузере и применяется при следующих посещениях."
+msgstr "These are the defaults the panel opens with for the first time. A visitor can change them in the panel (font size, colors, images, etc.); their choice is remembered in their browser and applied on later visits."
+
+#: templates/admin/html-admin-page-help.php:32
+msgid "Как вернуться к обычной версии сайта?"
+msgstr "How do I return to the regular version of the site?"
+
+#: templates/admin/html-admin-page-help.php:33
+msgid "Нажмите кнопку «Обычная версия сайта» в панели. Если включена настройка «Включить перезагрузку страницы», страница при этом перезагрузится."
+msgstr "Press the “Regular version of the site” button in the panel. If the “Enable page reload” setting is on, the page will be reloaded."
+
+#: templates/admin/html-admin-page-help.php:36
+msgid "Не работает синтезатор речи."
+msgstr "The speech synthesizer does not work."
+
+#: templates/admin/html-admin-page-help.php:37
+msgid "Озвучка зависит от браузера и операционной системы: в них должны быть установлены голоса для выбранного языка панели. В настройке «Голос синтезатора речи» можно указать имя или идентификатор голоса, пустое значение — автоматический выбор по языку. Если браузер не поддерживает синтез речи, кнопки озвучки будут недоступны."
+msgstr "Speech depends on the browser and the operating system: they must have voices installed for the selected panel language. In the “Speech synthesizer voice” setting you can specify a voice name or identifier; an empty value means automatic selection by language. If the browser does not support speech synthesis, the speech buttons will be unavailable."
+
+#: templates/admin/html-admin-page-help.php:40
+msgid "Как скрыть панель настроек после включения версии?"
+msgstr "How do I hide the settings panel after the version is turned on?"
+
+#: templates/admin/html-admin-page-help.php:41
+msgid "Включите настройку «Скрыть панель настроек плагина»: вместо панели будет выводиться значок плагина."
+msgstr "Turn on the “Hide the plugin settings panel” setting: the plugin icon will be shown instead of the panel."
+
+#: templates/admin/html-admin-page-help.php:44
+msgid "Можно ли разместить несколько кнопок?"
+msgstr "Can I place several buttons?"
+
+#: templates/admin/html-admin-page-help.php:45
+msgid "Да. Любой элемент с классом bvi-open включает версию для слабовидящих, поэтому можно использовать несколько блоков, шорткодов, виджетов и собственных кнопок одновременно."
+msgstr "Yes. Any element with the bvi-open class turns on the version for the visually impaired, so you can use several blocks, shortcodes, widgets and your own buttons at the same time."
+
+#: templates/admin/html-admin-page-help.php:48
+msgid "Как убрать ссылку на bvi.isvek.ru из окна настроек панели?"
+msgstr "How do I remove the link to bvi.isvek.ru from the panel settings window?"
+
+#: templates/admin/html-admin-page-help.php:49
+msgid "В настройках выберите «Показывать ссылку на bvi.isvek.ru: Нет»."
+msgstr "In the settings choose “Show the link to bvi.isvek.ru: No”."
+
+#: templates/admin/html-admin-page-help.php:56
+msgid "Какие языки и браузеры поддерживаются?"
+msgstr "Which languages and browsers are supported?"
+
+#: templates/admin/html-admin-page-help.php:57
+msgid "Интерфейс и озвучка панели доступны на 11 языках, язык выбирается в настройках. Поддерживаются современные браузеры: Chrome, Firefox, Safari, Microsoft Edge и Opera. Internet Explorer не поддерживается."
+msgstr "The panel interface and speech are available in 11 languages; the language is selected in the settings. Modern browsers are supported: Chrome, Firefox, Safari, Microsoft Edge and Opera. Internet Explorer is not supported."
+
+#: templates/admin/html-admin-page-help.php:73
+msgid "Быстрый старт"
+msgstr "Quick start"
+
+#: templates/admin/html-admin-page-help.php:76
+msgid "Откройте страницу настроек, выберите «Плагин активен: Да» и сохраните изменения."
+msgstr "Open the settings page, select “Plugin is active: Yes” and save the changes."
+
+#: templates/admin/html-admin-page-help.php:77
+msgid "Перейти к настройкам"
+msgstr "Go to settings"
+
+#: templates/admin/html-admin-page-help.php:79
+msgid "Добавьте кнопку на сайт одним из способов ниже: блок, шорткод, виджет или собственная кнопка."
+msgstr "Add the button to the site in one of the ways below: a block, a shortcode, a widget or your own button."
+
+#: templates/admin/html-admin-page-help.php:80
+msgid "Откройте сайт и нажмите кнопку — появится панель версии для слабовидящих."
+msgstr "Open the site and press the button — the panel of the version for the visually impaired will appear."
+
+#: templates/admin/html-admin-page-help.php:108
+msgid "Как добавить кнопку"
+msgstr "How to add the button"
+
+#: templates/admin/html-admin-page-help.php:110
+msgid "Блок «Кнопка для слабовидящих»"
+msgstr "The “Button for the visually impaired” block"
+
+#: templates/admin/html-admin-page-help.php:111
+msgid "В редакторе блоков нажмите «+», найдите категорию «Button visually impaired» и выберите блок «Кнопка для слабовидящих». В правой панели настраиваются иконка и её размер, текст, цвета (в том числе при наведении), шрифт, отступы, границы и скругление."
+msgstr "In the block editor press “+”, find the “Button visually impaired” category and choose the “Button for the visually impaired” block. In the right panel you can set the icon and its size, text, colors (including on hover), font, spacing, borders and rounding."
+
+#: templates/admin/html-admin-page-help.php:113
+#: templates/admin/html-admin-page-help.php:118
+msgid "Шорткод"
+msgstr "Shortcode"
+
+#: templates/admin/html-admin-page-help.php:114
+msgid "Вставьте шорткод в текст записи, в блок «Шорткод» или в классический редактор."
+msgstr "Insert the shortcode into the post text, into the “Shortcode” block or into the classic editor."
+
+#: templates/admin/html-admin-page-help.php:119
+msgid "Результат"
+msgstr "Result"
+
+#: templates/admin/html-admin-page-help.php:125
+msgid "Только иконка."
+msgstr "Icon only."
+
+#: templates/admin/html-admin-page-help.php:129
+msgid "Иконка и текст."
+msgstr "Icon and text."
+
+#: templates/admin/html-admin-page-help.php:168
+msgid "В шаблоне темы шорткод выводится так:"
+msgstr "In a theme template the shortcode is output like this:"
+
+#: templates/admin/html-admin-page-help.php:171
+msgid "Виджет"
+msgstr "Widget"
+
+#: templates/admin/html-admin-page-help.php:172
+msgid "Откройте «Внешний вид» → «Виджеты» и добавьте виджет «Button visually impaired» в нужную область. В блочных темах используйте блок «Устаревший виджет» и выберите в нём «Button visually impaired». В форме виджета задаются заголовок, текст кнопки, цвета, показ иконки и текста."
+msgstr "Open “Appearance” → “Widgets” and add the “Button visually impaired” widget to the desired area. In block themes use the “Legacy Widget” block and choose “Button visually impaired” in it. The widget form sets the title, button text, colors, and whether to show the icon and text."
+
+#: templates/admin/html-admin-page-help.php:174
+msgid "Собственная кнопка или ссылка"
+msgstr "Your own button or link"
+
+#: templates/admin/html-admin-page-help.php:175
+msgid "Версию для слабовидящих включает любой элемент с классом bvi-open, поэтому подойдёт кнопка или ссылка в шаблоне или в контенте:"
+msgstr "Any element with the bvi-open class turns on the version for the visually impaired, so a button or a link in a template or in the content will do:"
+
+#: templates/admin/html-admin-page-help.php:179
+msgid "Классы для разметки страницы"
+msgstr "Classes for page markup"
+
+#: templates/admin/html-admin-page-help.php:180
+msgid "Эти классы можно добавить к любым элементам страницы, чтобы управлять их поведением в версии для слабовидящих."
+msgstr "You can add these classes to any page elements to control their behavior in the version for the visually impaired."
+
+#: templates/admin/html-admin-page-help.php:184
+msgid "Класс"
+msgstr "Class"
+
+#: templates/admin/html-admin-page-help.php:185
+msgid "Что делает"
+msgstr "What it does"
+
+#: templates/admin/html-admin-page-help.php:191
+msgid "Добавляет к блоку кнопки озвучивания текста."
+msgstr "Adds text-to-speech buttons to the block."
+
+#: templates/admin/html-admin-page-help.php:195
+msgid "Скрывает элемент, когда включена версия для слабовидящих."
+msgstr "Hides the element when the version for the visually impaired is on."
+
+#: templates/admin/html-admin-page-help.php:199
+msgid "Показывает элемент только в версии для слабовидящих."
+msgstr "Shows the element only in the version for the visually impaired."
+
+#: templates/admin/html-admin-page-help.php:203
+msgid "Отключает стили плагина внутри блока."
+msgstr "Disables the plugin styles inside the block."
+
+#: templates/admin/html-admin-page-help.php:232
+msgid "Управление с клавиатуры"
+msgstr "Keyboard control"
+
+#: templates/admin/html-admin-page-help.php:234
+msgid "Tab и Shift+Tab — переход между элементами панели."
+msgstr "Tab and Shift+Tab — move between the panel elements."
+
+#: templates/admin/html-admin-page-help.php:235
+msgid "Стрелки — переход между кнопками панели, окна настроек и озвучки; Home и End — к первой и последней кнопке."
+msgstr "Arrow keys — move between the buttons of the panel, of the settings window and of the speech controls; Home and End — to the first and the last button."
+
+#: templates/admin/html-admin-page-help.php:236
+msgid "Пробел или Enter — нажатие кнопки; Esc — закрыть окно настроек."
+msgstr "Space or Enter — press the button; Esc — close the settings window."
+
+#: templates/admin/html-admin-page-help.php:239
+msgid "Частые вопросы (FAQ)"
+msgstr "Frequently asked questions (FAQ)"
+
+#: templates/admin/html-admin-page-help.php:208
+msgid "Озвучивание текста (bvi-speech)"
+msgstr "Text to speech (bvi-speech)"
+
+#: templates/admin/html-admin-page-help.php:209
+msgid "Чтобы посетитель мог прослушать фрагмент текста, добавьте к его контейнеру класс bvi-speech. Когда включена версия для слабовидящих и включён синтез речи (кнопка «Синтез речи» в панели), над таким блоком появляются кнопки управления озвучкой: воспроизвести, пауза, продолжить и стоп."
+msgstr "To let a visitor listen to a piece of text, add the bvi-speech class to its container. When the version for the visually impaired and speech synthesis are on (the “Speech synthesis” button in the panel), speech control buttons appear above such a block: play, pause, resume and stop."
+
+#: templates/admin/html-admin-page-help.php:214
+msgid "В HTML-коде"
+msgstr "In HTML code"
+
+#: templates/admin/html-admin-page-help.php:215
+msgid "Подходит для блока «HTML», классического редактора и шаблонов:"
+msgstr "Suitable for the “HTML” block, the classic editor and templates:"
+
+#: templates/admin/html-admin-page-help.php:221
+msgid "В редакторе блоков"
+msgstr "In the block editor"
+
+#: templates/admin/html-admin-page-help.php:226
+msgid "В шаблоне темы"
+msgstr "In a theme template"
+
+#: templates/admin/html-admin-page-help.php:227
+msgid "Так можно сделать озвучиваемым всё содержимое записи или страницы:"
+msgstr "This is how to make all the content of a post or page spoken:"
+
+#: src/php/Admin/Admin.php:388
+msgid "Недостаточно прав для выполнения этого действия."
+msgstr "You are not allowed to perform this action."
+
+#: templates/admin/html-admin-page-settings.php:20
+msgid "Настройки сброшены к значениям по умолчанию."
+msgstr "The settings have been reset to the defaults."
+
+#: templates/admin/html-admin-page-settings.php:40
+msgid "Сброс настроек"
+msgstr "Reset settings"
+
+#: templates/admin/html-admin-page-settings.php:42
+msgid "Сбросить настройки плагина к значениям по умолчанию?"
+msgstr "Reset the plugin settings to the defaults?"
+
+#: templates/admin/html-admin-page-settings.php:45
+msgid "Вернёт настройки внешнего вида, озвучки и панели к значениям по умолчанию. Значение «Плагин активен», а также настройки блоков и виджетов не изменятся."
+msgstr "Returns the appearance, speech and panel settings to the defaults. The “Plugin is active” value and the settings of blocks and widgets will not change."
+
+#: templates/admin/html-admin-page-settings.php:47
+msgid "Сбросить настройки"
+msgstr "Reset settings"
+
+#: templates/admin/html-admin-page-help.php:52
+msgid "Как сбросить настройки плагина?"
+msgstr "How do I reset the plugin settings?"
+
+#: templates/admin/html-admin-page-help.php:53
+msgid "На странице настроек внизу нажмите «Сбросить настройки» и подтвердите действие. Настройки вернутся к значениям по умолчанию; «Плагин активен», а также настройки блоков и виджетов не изменятся."
+msgstr "At the bottom of the settings page press “Reset settings” and confirm the action. The settings return to the defaults; “Plugin is active” and the settings of blocks and widgets will not change."
+
+#: templates/admin/html-admin-page-help.php:100
+#: src/js/blocks/speech/edit.js:28
+msgid "Озвучиваемый текст"
+msgstr "Speech text"
+
+#: src/js/blocks/speech/components/inspector-controls.js:13
+msgid "Озвучка"
+msgstr "Speech"
+
+#: src/js/blocks/speech/components/inspector-controls.js:15
+msgid "Содержимое блока можно прослушать: когда посетитель включает версию для слабовидящих и синтез речи, над блоком появляются кнопки «Воспроизвести», «Пауза», «Продолжить» и «Стоп»."
+msgstr "The block content can be listened to: when a visitor turns on the version for the visually impaired and speech synthesis, the “Play”, “Pause”, “Resume” and “Stop” buttons appear above the block."
+
+#: templates/admin/html-admin-page-help.php:211
+msgid "Блок «Озвучиваемый текст»"
+msgstr "The “Speech text” block"
+
+#: templates/admin/html-admin-page-help.php:212
+msgid "Самый простой способ: в редакторе блоков нажмите «+», в категории «Button visually impaired» выберите блок «Озвучиваемый текст» и добавьте внутрь абзацы, заголовки и другие блоки. Всё содержимое блока можно будет прослушать. Цвет, шрифт, отступы и границы настраиваются в правой панели."
+msgstr "The simplest way: in the block editor press “+”, choose the “Speech text” block in the “Button visually impaired” category and add paragraphs, headings and other blocks inside it. All the block content can then be listened to. Color, font, spacing and borders are set in the right panel."
+
+#: templates/admin/html-admin-page-help.php:222
+msgid "Если блока «Озвучиваемый текст» недостаточно, выберите любой блок-контейнер, например «Группа» (озвучивается всё его содержимое), откройте в правой панели раздел «Дополнительно» и в поле «Дополнительные CSS-классы» введите:"
+msgstr "If the “Speech text” block is not enough, select any container block, for example “Group” (all of its content is spoken), open the “Advanced” section in the right panel and enter in the “Additional CSS class(es)” field:"
+
+#: templates/admin/html-admin-page-help.php:224
+msgid "Класс можно добавить и к другим блокам, но для нескольких абзацев удобнее контейнер."
+msgstr "The class can be added to other blocks too, but for several paragraphs a container is more convenient."
+
+#: templates/admin/html-admin-page-help.php:133
+msgid "Только текст, без иконки."
+msgstr "Text only, without the icon."
+
+#: templates/admin/html-admin-page-help.php:137
+msgid "Белый текст на тёмно-синем фоне."
+msgstr "White text on a dark blue background."
+
+#: templates/admin/html-admin-page-help.php:141
+msgid "Атрибуты шорткода:"
+msgstr "Shortcode attributes:"
+
+#: templates/admin/html-admin-page-help.php:145
+msgid "Атрибут"
+msgstr "Attribute"
+
+#: templates/admin/html-admin-page-help.php:146
+msgid "Описание"
+msgstr "Description"
+
+#: templates/admin/html-admin-page-help.php:152
+msgid "Текст кнопки. Без него выводится только иконка."
+msgstr "The button text. Without it only the icon is shown."
+
+#: templates/admin/html-admin-page-help.php:156
+msgid "Показывать ли иконку: true или false. По умолчанию true."
+msgstr "Whether to show the icon: true or false. The default is true."
+
+#: templates/admin/html-admin-page-help.php:160
+msgid "Цвет текста в формате #rgb или #rrggbb. По умолчанию белый."
+msgstr "The text color in #rgb or #rrggbb format. The default is white."
+
+#: templates/admin/html-admin-page-help.php:164
+msgid "Цвет фона в формате #rgb или #rrggbb. По умолчанию красный."
+msgstr "The background color in #rgb or #rrggbb format. The default is red."
+
+#: templates/admin/html-admin-page-help.php:83
+msgid "Блоки Gutenberg"
+msgstr "Gutenberg blocks"
+
+#: templates/admin/html-admin-page-help.php:84
+msgid "Плагин добавляет в редактор два блока. Чтобы вставить блок, нажмите «+» и выберите категорию «Button visually impaired» или найдите блок по названию."
+msgstr "The plugin adds two blocks to the block editor. To insert a block press “+” and choose the “Button visually impaired” category, or search for the block by name."
+
+#: templates/admin/html-admin-page-help.php:88
+msgid "Блок"
+msgstr "Block"
+
+#: templates/admin/html-admin-page-help.php:89
+msgid "Для чего"
+msgstr "Purpose"
+
+#: templates/admin/html-admin-page-help.php:90
+msgid "Что настраивается"
+msgstr "What can be set"
+
+#: templates/admin/html-admin-page-help.php:96
+msgid "Кнопка, которая включает версию сайта для слабовидящих. Работает так же, как шорткод и виджет."
+msgstr "A button that turns on the version of the site for the visually impaired. It works the same way as the shortcode and the widget."
+
+#: templates/admin/html-admin-page-help.php:97
+msgid "Иконка (показ и размер), текст, цвет текста и фона (в том числе при наведении, градиент), шрифт, отступы, границы и скругление, тень, ширина и высота, выравнивание."
+msgstr "The icon (visibility and size), text, text and background color (including on hover, gradient), font, spacing, borders and rounding, shadow, width and height, alignment."
+
+#: templates/admin/html-admin-page-help.php:101
+msgid "Контейнер для абзацев, заголовков и других блоков: их содержимое посетитель может прослушать с помощью кнопок озвучки."
+msgstr "A container for paragraphs, headings and other blocks: a visitor can listen to their content with the speech buttons."
+
+#: templates/admin/html-admin-page-help.php:102
+msgid "Цвет текста и фона, шрифт, отступы, границы и скругление, тень, широкое и полное выравнивание."
+msgstr "Text and background color, font, spacing, borders and rounding, shadow, wide and full alignment."
+
+#: templates/admin/html-admin-page-help.php:106
+msgid "Кнопка на сайте выводится, только когда плагин включён в настройках («Плагин активен: Да»). Дополнительные настройки блоков открываются в правой панели: вкладки «Настройки» и «Стили»."
+msgstr "The button is shown on the site only when the plugin is enabled in the settings (“Plugin is active: Yes”). Block settings open in the right panel: the “Settings” and “Styles” tabs."
+
+#. translators: 1: минимально необходимая версия PHP, 2: версия PHP на сервере.
+#: button-visually-impaired.php:174
+#, php-format
+msgid "Для работы плагина Button visually impaired требуется минимум версия %1$s PHP. У Вас %2$s PHP версия."
+msgstr "Button visually impaired requires at least PHP version %1$s. You have PHP version %2$s."
+
+#: button-visually-impaired.php:198
+msgid "Button visually impaired: не найден vendor/autoload.php. Выполните composer install."
+msgstr "Button visually impaired: vendor/autoload.php was not found. Run composer install."
+
+#: src/php/Admin/Admin.php:152
+msgid "Задайте расстояние между буквами, так называемую «разрядку»."
+msgstr "Set the distance between letters, the so-called letter spacing."
+
+#: src/php/Admin/Admin.php:159
+msgid "Задайте вертикальное расстояние между строками."
+msgstr "Set the vertical distance between lines."
+
+#: src/php/Admin/Admin.php:196
+msgid "Встроенные элементы — это компонент HTML-элемента, который позволяет встраивать документы, видео, карты и интерактивные медиафайлы на страницу."
+msgstr "Embedded elements are an HTML element component that lets you embed documents, videos, maps and interactive media into a page."
+
+#: src/php/Admin/Admin.php:203
+msgid "Панель настроек плагина для пользователя скроется, когда пользователь включит версию вашего сайта для слабовидящих, вместо неё будет выводиться иконка плагина."
+msgstr "The plugin settings panel will be hidden for the user when they turn on the version of your site for the visually impaired; the plugin icon will be shown instead."
+
+#: templates/admin/html-admin-sidebar.php:19
+msgid "Мы распространяем этот плагин на бесплатной основе, но его написание, поддержка и распространение требуют от нас вложения времени, сил и средств. Пожертвования пользователей позволяют нам развивать и поддерживать плагин бесплатно."
+msgstr "We distribute this plugin for free, but writing, supporting and distributing it takes our time, effort and money. Donations from users let us develop and support the plugin for free."
+
+#: templates/admin/html-admin-sidebar.php:21
+msgid "Если плагин полезен для вас — пожалуйста, рассмотрите возможность сделать"
+msgstr "If the plugin is useful to you, please consider making a"
+
+#: templates/admin/html-admin-sidebar.php:23
+msgid "пожертвование"
+msgstr "donation"
+
+#: templates/admin/html-admin-sidebar.php:25
+msgid "Спасибо за использование Button visually impaired!"
+msgstr "Thank you for using Button visually impaired!"
+
+#: src/js/blocks/button/components/inspector-controls.js:29
+msgid "Настройки кнопки"
+msgstr "Button settings"
+
+#: src/js/blocks/button/components/inspector-controls.js:38
+msgid "Размер иконки"
+msgstr "Icon size"
+
+#: src/js/blocks/button/components/inspector-controls.js:39
+msgid "В размерах шрифта кнопки: 2 — вдвое больше текста."
+msgstr "In button font sizes: 2 means twice the text size."
+
+#: src/js/blocks/button/components/inspector-controls.js:56
+msgid "Текст кнопки"
+msgstr "Button text"
+
+#: src/js/blocks/button/components/inspector-controls.js:57
+msgid "Оставьте пустым, чтобы использовать текст по умолчанию."
+msgstr "Leave empty to use the default text."
+
+#: src/js/blocks/button/components/inspector-controls.js:67
+msgid "Цвета при наведении"
+msgstr "Hover colors"
+
+#: src/js/blocks/button/components/inspector-controls.js:71
+msgid "Цвет текста"
+msgstr "Text color"
+
+#: src/js/blocks/button/components/inspector-controls.js:76
+msgid "Цвет фона"
+msgstr "Background color"
+
+#: src/js/blocks/button/components/plugin-notice.js:24
+msgid "Открыть настройки"
+msgstr "Open settings"
+
+#: src/js/blocks/button/components/plugin-notice.js:26
+msgid "Плагин не включён в настройках BVI: на сайте кнопка не отображается."
+msgstr "The plugin is not enabled in the BVI settings: the button is not shown on the site."
+
+#: src/js/blocks/button/block.json
+msgctxt "block title"
+msgid "Кнопка для слабовидящих"
+msgstr "Button for the visually impaired"
+
+#: src/js/blocks/button/block.json
+msgctxt "block description"
+msgid "Кнопка включает версию сайта для слабовидящих. Отображается на сайте, когда плагин включён в настройках BVI."
+msgstr "The button turns on the version of the site for the visually impaired. It is shown on the site when the plugin is enabled in the BVI settings."
+
+#: src/js/blocks/button/block.json
+#: src/js/blocks/speech/block.json
+msgctxt "block keyword"
+msgid "bvi"
+msgstr "bvi"
+
+#: src/js/blocks/button/block.json
+msgctxt "block keyword"
+msgid "слабовидящих"
+msgstr "visually impaired"
+
+#: src/js/blocks/button/block.json
+msgctxt "block keyword"
+msgid "доступность"
+msgstr "accessibility"
+
+#: src/js/blocks/button/block.json
+msgctxt "block keyword"
+msgid "accessibility"
+msgstr "accessibility"
+
+#: src/js/blocks/speech/block.json
+msgctxt "block title"
+msgid "Озвучиваемый текст"
+msgstr "Speech text"
+
+#: src/js/blocks/speech/block.json
+msgctxt "block description"
+msgid "Контейнер, содержимое которого посетитель может прослушать: в версии для слабовидящих над блоком появляются кнопки озвучки."
+msgstr "A container whose content a visitor can listen to: in the version for the visually impaired, speech buttons appear above the block."
+
+#: src/js/blocks/speech/block.json
+msgctxt "block keyword"
+msgid "озвучка"
+msgstr "speech"
+
+#: src/js/blocks/speech/block.json
+msgctxt "block keyword"
+msgid "синтез речи"
+msgstr "speech synthesis"
+
+#: src/js/blocks/speech/block.json
+msgctxt "block keyword"
+msgid "speech"
+msgstr "speech"

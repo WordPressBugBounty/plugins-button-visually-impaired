@@ -1,0 +1,10 @@
+{
+  "src/js/blocks/button/index.js": [ "assets/blocks/button/index.js" ],
+  "src/js/blocks/button/edit.js": [ "assets/blocks/button/index.js" ],
+  "src/js/blocks/button/components/inspector-controls.js": [ "assets/blocks/button/index.js" ],
+  "src/js/blocks/button/components/plugin-notice.js": [ "assets/blocks/button/index.js" ],
+  "src/js/blocks/button/components/button-preview.js": [ "assets/blocks/button/index.js" ],
+  "src/js/blocks/speech/index.js": [ "assets/blocks/speech/index.js" ],
+  "src/js/blocks/speech/edit.js": [ "assets/blocks/speech/index.js" ],
+  "src/js/blocks/speech/components/inspector-controls.js": [ "assets/blocks/speech/index.js" ]
+}

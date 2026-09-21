@@ -1,0 +1,372 @@
+/**
+ * Colors
+ */
+/**
+ * Typography
+ */
+/**
+ * SCSS Variables.
+ *
+ * Please use variables from this sheet to ensure consistency across the UI.
+ * Don't add to this sheet unless you're pretty sure the value will be reused in many places.
+ * For example, don't add rules to this sheet that affect block visuals. It's purely for UI.
+ */
+/**
+ * Fonts & basic variables.
+ */
+/**
+ * Typography
+ */
+/**
+ * Grid System.
+ * https://make.wordpress.org/design/2019/10/31/proposal-a-consistent-spacing-system-for-wordpress/
+ */
+/**
+ * Radius scale.
+ */
+/**
+ * Elevation scale.
+ */
+/**
+ * Dimensions.
+ */
+/**
+ * Mobile specific styles
+ */
+/**
+ * Editor styles.
+ */
+/**
+ * Block & Editor UI.
+ */
+/**
+ * Block paddings.
+ */
+/**
+ * React Native specific.
+ * These variables do not appear to be used anywhere else.
+ */
+/**
+ * Breakpoints & Media Queries
+ */
+/**
+*  Converts a hex value into the rgb equivalent.
+*
+* @param {string} hex - the hexadecimal value to convert
+* @return {string} comma separated rgb values
+*/
+/**
+ * Long content fade mixin
+ *
+ * Creates a fading overlay to signify that the content is longer
+ * than the space allows.
+ */
+/**
+ * Breakpoint mixins
+ */
+/**
+ * Focus styles.
+ */
+/**
+ * Standard focus rings for the WordPress Design System.
+ *
+ * Apply `outset-ring__focus` inside the relevant pseudo-class at the call site,
+ * e.g. `&:focus { @include outset-ring__focus(); }`.
+ */
+/**
+ * Applies editor left position to the selector passed as argument
+ */
+/**
+ * Styles that are reused verbatim in a few places
+ */
+/**
+ * Allows users to opt-out of animations via OS-level preferences.
+ */
+/**
+ * Reset default styles for JavaScript UI based pages.
+ * This is a WP-admin agnostic reset
+ */
+/**
+ * Reset the WP Admin page styles for Gutenberg-like pages.
+ */
+/**
+ * Creates a checkerboard pattern background to indicate transparency.
+ * @param {String} $size - The size of the squares in the checkerboard pattern. Default is 12px.
+ */
+body.admin-color-light {
+  --wp-admin-theme-color: #007cba;
+  --wp-admin-theme-color--rgb: 0, 124, 186;
+  --wp-admin-theme-color-darker-10: rgb(0%, 41.9607843137%, 62.9411764706%);
+  --wp-admin-theme-color-darker-10--rgb: 0, 107, 160.5;
+  --wp-admin-theme-color-darker-20: #005a87;
+  --wp-admin-theme-color-darker-20--rgb: 0, 90, 135;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-light {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-modern {
+  --wp-admin-theme-color: #3858e9;
+  --wp-admin-theme-color--rgb: 56, 88, 233;
+  --wp-admin-theme-color-darker-10: rgb(12.9562594268%, 26.9532428356%, 90.3770739065%);
+  --wp-admin-theme-color-darker-10--rgb: 33.0384615385, 68.7307692308, 230.4615384615;
+  --wp-admin-theme-color-darker-20: rgb(9.2911010558%, 22.8054298643%, 84.0422322775%);
+  --wp-admin-theme-color-darker-20--rgb: 23.6923076923, 58.1538461538, 214.3076923077;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-modern {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-blue {
+  --wp-admin-theme-color: #437aa8;
+  --wp-admin-theme-color--rgb: 67, 122, 168;
+  --wp-admin-theme-color-darker-10: rgb(23.4234459741%, 42.6516478932%, 58.733416771%);
+  --wp-admin-theme-color-darker-10--rgb: 59.729787234, 108.7617021277, 149.770212766;
+  --wp-admin-theme-color-darker-20: rgb(20.5723821443%, 37.4601585315%, 51.5844806008%);
+  --wp-admin-theme-color-darker-20--rgb: 52.4595744681, 95.5234042553, 131.5404255319;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-blue {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-coffee {
+  --wp-admin-theme-color: #916745;
+  --wp-admin-theme-color--rgb: 145, 103, 69;
+  --wp-admin-theme-color-darker-10: rgb(50.0870441635%, 35.5790727506%, 23.834524464%);
+  --wp-admin-theme-color-darker-10--rgb: 127.7219626168, 90.726635514, 60.7780373832;
+  --wp-admin-theme-color-darker-20: rgb(43.3113432289%, 30.7659886384%, 20.6102253986%);
+  --wp-admin-theme-color-darker-20--rgb: 110.4439252336, 78.453271028, 52.5560747664;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-coffee {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-ectoplasm {
+  --wp-admin-theme-color: #646c3e;
+  --wp-admin-theme-color--rgb: 100, 108, 62;
+  --wp-admin-theme-color-darker-10: rgb(33.3333333333%, 36%, 20.6666666667%);
+  --wp-admin-theme-color-darker-10--rgb: 85, 91.8, 52.7;
+  --wp-admin-theme-color-darker-20: rgb(27.4509803922%, 29.6470588235%, 17.0196078431%);
+  --wp-admin-theme-color-darker-20--rgb: 70, 75.6, 43.4;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-ectoplasm {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-midnight {
+  --wp-admin-theme-color: #cf4339;
+  --wp-admin-theme-color--rgb: 207, 67, 57;
+  --wp-admin-theme-color-darker-10: rgb(75.2797704448%, 22.0516499283%, 18.2496413199%);
+  --wp-admin-theme-color-darker-10--rgb: 191.9634146341, 56.2317073171, 46.5365853659;
+  --wp-admin-theme-color-darker-20: rgb(67.230989957%, 19.693926351%, 16.2984218077%);
+  --wp-admin-theme-color-darker-20--rgb: 171.4390243902, 50.2195121951, 41.5609756098;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-midnight {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-ocean {
+  --wp-admin-theme-color: #567958;
+  --wp-admin-theme-color--rgb: 86, 121, 88;
+  --wp-admin-theme-color-darker-10: rgb(29.5709008241%, 41.6055697641%, 30.2585961921%);
+  --wp-admin-theme-color-darker-10--rgb: 75.4057971014, 106.0942028986, 77.1594202899;
+  --wp-admin-theme-color-darker-20: rgb(25.4163114521%, 35.7601591361%, 26.0073884626%);
+  --wp-admin-theme-color-darker-20--rgb: 64.8115942029, 91.1884057971, 66.3188405797;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-ocean {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body.admin-color-sunrise {
+  --wp-admin-theme-color: #ad631e;
+  --wp-admin-theme-color--rgb: 173, 99, 30;
+  --wp-admin-theme-color-darker-10: rgb(59.3209697672%, 33.9466821211%, 10.28687337%);
+  --wp-admin-theme-color-darker-10--rgb: 151.2684729064, 86.5640394089, 26.2315270936;
+  --wp-admin-theme-color-darker-20: rgb(50.7988022795%, 29.0698348305%, 8.8090408577%);
+  --wp-admin-theme-color-darker-20--rgb: 129.5369458128, 74.1280788177, 22.4630541872;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body.admin-color-sunrise {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+
+body {
+  --wp-admin-theme-color: #2271b1;
+  --wp-admin-theme-color--rgb: 34, 113, 177;
+  --wp-admin-theme-color-darker-10: rgb(11.7219589258%, 38.9582752532%, 61.0231391135%);
+  --wp-admin-theme-color-darker-10--rgb: 29.8909952607, 99.3436018957, 155.6090047393;
+  --wp-admin-theme-color-darker-20: rgb(10.1105845182%, 33.6028250163%, 52.634513521%);
+  --wp-admin-theme-color-darker-20--rgb: 25.7819905213, 85.6872037915, 134.2180094787;
+  --wp-admin-border-width-focus: 2px;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body {
+    --wp-admin-border-width-focus: 1.5px;
+  }
+}
+body.toplevel_page_bvi #poststuff, body.bvi_page_bvi-help #poststuff {
+  padding-top: 0;
+}
+body.toplevel_page_bvi #poststuff .postbox, body.bvi_page_bvi-help #poststuff .postbox {
+  border-radius: 1rem;
+  border-color: #e0e0e0;
+  box-shadow: 0 1px 2px rgba(30, 30, 30, 0.04);
+}
+body.toplevel_page_bvi #poststuff .inside h2, body.bvi_page_bvi-help #poststuff .inside h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 15px;
+}
+body.toplevel_page_bvi #poststuff .inside h2::before, body.bvi_page_bvi-help #poststuff .inside h2::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--wp-admin-theme-color, #2271b1);
+  flex-shrink: 0;
+}
+body.toplevel_page_bvi .bvi-page-header-bar, body.bvi_page_bvi-help .bvi-page-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -10px -20px 20px;
+  padding: 18px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 1px 2px rgba(30, 30, 30, 0.04);
+}
+body.toplevel_page_bvi .bvi-page-header, body.bvi_page_bvi-help .bvi-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.toplevel_page_bvi .bvi-page-header-logo, body.bvi_page_bvi-help .bvi-page-header-logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+body.toplevel_page_bvi .bvi-page-header h1, body.bvi_page_bvi-help .bvi-page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1e1e1e;
+}
+body.toplevel_page_bvi .bvi-page-header-version, body.bvi_page_bvi-help .bvi-page-header-version {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 1rem;
+  background: #f0f0f0;
+  color: var(--wp-admin-theme-color, #2271b1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+body.toplevel_page_bvi .form-table th, body.bvi_page_bvi-help .form-table th {
+  font-weight: 500;
+}
+body.toplevel_page_bvi .bvi-help, body.bvi_page_bvi-help .bvi-help {
+  line-height: 1.6;
+}
+body.toplevel_page_bvi .bvi-help h2:not(:first-child), body.bvi_page_bvi-help .bvi-help h2:not(:first-child) {
+  margin-top: 28px;
+}
+body.toplevel_page_bvi .bvi-help h3, body.bvi_page_bvi-help .bvi-help h3 {
+  margin: 20px 0 6px;
+  font-size: 14px;
+}
+body.toplevel_page_bvi .bvi-help ol,
+body.toplevel_page_bvi .bvi-help ul, body.bvi_page_bvi-help .bvi-help ol,
+body.bvi_page_bvi-help .bvi-help ul {
+  margin-left: 20px;
+}
+body.toplevel_page_bvi .bvi-help ol, body.bvi_page_bvi-help .bvi-help ol {
+  list-style: decimal;
+}
+body.toplevel_page_bvi .bvi-help ul, body.bvi_page_bvi-help .bvi-help ul {
+  list-style: disc;
+}
+body.toplevel_page_bvi .bvi-help code, body.bvi_page_bvi-help .bvi-help code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+body.toplevel_page_bvi .bvi-help .bvi-help-code, body.bvi_page_bvi-help .bvi-help .bvi-help-code {
+  margin: 8px 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: #f0f0f0;
+}
+body.toplevel_page_bvi .bvi-help .bvi-help-code code, body.bvi_page_bvi-help .bvi-help .bvi-help-code code {
+  padding: 0;
+  background: none;
+}
+body.toplevel_page_bvi .bvi-help .bvi-help-table, body.bvi_page_bvi-help .bvi-help .bvi-help-table {
+  margin: 8px 0 12px;
+  border-radius: 0.5rem;
+}
+body.toplevel_page_bvi .bvi-help .bvi-help-table td:first-child, body.bvi_page_bvi-help .bvi-help .bvi-help-table td:first-child {
+  white-space: nowrap;
+}
+body.toplevel_page_bvi .bvi-help .bvi-faq-item, body.bvi_page_bvi-help .bvi-help .bvi-faq-item {
+  border-bottom: 1px solid #e0e0e0;
+}
+body.toplevel_page_bvi .bvi-help .bvi-faq-item:last-child, body.bvi_page_bvi-help .bvi-help .bvi-faq-item:last-child {
+  border-bottom: 0;
+}
+body.toplevel_page_bvi .bvi-help .bvi-faq-item summary, body.bvi_page_bvi-help .bvi-help .bvi-faq-item summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.toplevel_page_bvi .bvi-help .bvi-faq-item p, body.bvi_page_bvi-help .bvi-help .bvi-faq-item p {
+  margin: 0 0 12px;
+}
+body.toplevel_page_bvi #submitpost .submitbox, body.bvi_page_bvi-help #submitpost .submitbox {
+  background: #fff;
+  border-radius: 0.5rem;
+  line-height: 1.6;
+}
+body.toplevel_page_bvi #submitpost .submitbox a, body.bvi_page_bvi-help #submitpost .submitbox a {
+  font-weight: 600;
+}
+
+/*# sourceMappingURL=admin-settings.css.map */

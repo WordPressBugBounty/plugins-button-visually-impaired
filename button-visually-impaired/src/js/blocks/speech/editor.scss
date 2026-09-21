@@ -1,0 +1,14 @@
+// Стили блока «Озвучиваемый текст» только для редактора: пунктирная рамка и подпись, чтобы отличать контейнер.
+.wp-block-bvi-speech.bvi-speech-editor {
+  outline: 1px dashed currentColor;
+  outline-offset: 4px;
+}
+
+.bvi-speech-editor__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  opacity: 0.7;
+}
