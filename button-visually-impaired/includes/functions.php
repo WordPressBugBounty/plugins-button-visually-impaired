@@ -28,10 +28,10 @@ if ( ! function_exists( 'bvi_default_options' ) ) {
 			'images'        => 'true',
 			'reload'        => 'false',
 			'speech'        => 'true',
-			'speechVoice'   => '',
 			'builtElements' => 'true',
 			'panelHide'     => 'false',
 			'panelFixed'    => 'true',
+			'panelMenuOpen' => 'false',
 			'lang'          => 'ru-RU',
 			'copyright'     => 'true',
 		];
@@ -47,15 +47,18 @@ if ( ! function_exists( 'bvi_get_option' ) ) {
 	 *
 	 * @since 2.4.0
 	 *
-	 * @param string $key           Необязательно. Ключ внутри массива опции. Пустая строка — вернуть весь массив.
+	 * @param string $key Необязательно. Ключ внутри массива опции. Пустая строка — вернуть весь массив.
 	 *                              По умолчанию пустая строка.
-	 * @param mixed  $default_value Необязательно. Значение, если ключа нет. По умолчанию null.
-	 *
+	 * @param mixed  $default_value Необязательно. Значение, если ключа нет. Для пустого ключа массив задаёт значения по умолчанию.
 	 * @return mixed Весь массив опции, значение по ключу или $default_value.
+	 *
+	 * @example
+	 * $active = bvi_get_option( 'active' );
 	 */
 	function bvi_get_option( string $key = '', mixed $default_value = null ): mixed {
-		$stored = get_option( BVI_OPTION_NAME );
-		$option = wp_parse_args( is_array( $stored ) ? $stored : [], bvi_default_options() );
+		$stored   = get_option( BVI_OPTION_NAME );
+		$defaults = '' === $key && is_array( $default_value ) ? $default_value : bvi_default_options();
+		$option   = wp_parse_args( is_array( $stored ) ? $stored : [], $defaults );
 
 		if ( '' === $key ) {
 			return $option;
@@ -73,7 +76,6 @@ if ( ! function_exists( 'bvi_update_option' ) ) {
 	 * @since 2.4.0
 	 *
 	 * @param array<string, string> $option Полный массив опции.
-	 *
 	 * @return bool True, если опция добавлена или обновлена, иначе false.
 	 */
 	function bvi_update_option( array $option ): bool {
@@ -91,12 +93,10 @@ if ( ! function_exists( 'bvi_activation_hook' ) ) {
 	 * Обёртка активации плагина.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
 	function bvi_activation_hook(): void {
 		/**
-		 * Срабатывает при активации плагина и при первом запуске без сохранённых настроек.
+		 * Срабатывает при активации плагина.
 		 *
 		 * @since 2.4.0
 		 */
@@ -110,8 +110,6 @@ if ( ! function_exists( 'bvi_uninstall_hook' ) ) {
 	 * Обёртка деинсталляции плагина.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
 	function bvi_uninstall_hook(): void {
 		/**
@@ -122,4 +120,3 @@ if ( ! function_exists( 'bvi_uninstall_hook' ) ) {
 		do_action( 'bvi_uninstall_hook' );
 	}
 }
-

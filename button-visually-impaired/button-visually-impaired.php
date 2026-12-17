@@ -3,9 +3,8 @@
  * Plugin Name: Button visually impaired
  * Plugin URI: http://bvi.isvek.ru/
  * Description: Button visually impaired — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей. Панель на сайте для слабовидящих дает возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи озвучит вслух изменения настроек. С помощью неё можно изменять функции сайта, которые удовлетворят потребностями людей с ограниченными возможностями.
- * Version: 2.4.0
+ * Version: 2.5.0
  * Requires at least: 6.0
- * Tested up to: 7.1
  * Requires PHP: 8.3
  * Author: Veks
  * Text Domain: button-visually-impaired
@@ -46,7 +45,7 @@ define( 'BVI_URL', plugin_dir_url( __FILE__ ) );
  *
  * @since 2.4.0
  */
-define( 'BVI_FILE', __FILE__ );
+const BVI_FILE = __FILE__;
 
 /**
  * Путь к директории переводов относительно директории плагинов (для load_plugin_textdomain()).
@@ -74,7 +73,7 @@ const BVI_URL_JS = BVI_URL . 'assets/js/';
  *
  * @since 2.4.0
  */
-const BVI_VERSION = '2.4.0';
+const BVI_VERSION = '2.5.0';
 
 /**
  * Минимальная версия PHP для работы плагина.
@@ -164,20 +163,21 @@ if ( version_compare( PHP_VERSION, BVI_PHP_VERSION, '<' ) ) {
 	 * Выводит уведомление о неподходящей версии PHP.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
-	add_action( 'admin_notices', function (): void {
-		printf(
-			'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
-			sprintf(
-				/* translators: 1: минимально необходимая версия PHP, 2: версия PHP на сервере. */
-				esc_html__( 'Для работы плагина Button visually impaired требуется минимум версия %1$s PHP. У Вас %2$s PHP версия.', 'button-visually-impaired' ),
-				'<strong>' . esc_html( BVI_PHP_VERSION ) . '</strong>',
-				'<strong>' . esc_html( PHP_VERSION ) . '</strong>'
-			)
-		);
-	} );
+	add_action(
+		'admin_notices',
+		function (): void {
+			printf(
+				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
+				sprintf(
+					/* translators: 1: минимально необходимая версия PHP, 2: версия PHP на сервере. */
+					esc_html__( 'Для работы плагина Button visually impaired требуется минимум версия %1$s PHP. У Вас %2$s PHP версия.', 'button-visually-impaired' ),
+					'<strong>' . esc_html( BVI_PHP_VERSION ) . '</strong>',
+					'<strong>' . esc_html( PHP_VERSION ) . '</strong>'
+				)
+			);
+		}
+	);
 
 	return;
 }
@@ -192,12 +192,13 @@ if ( ! is_readable( $bvi_autoload_path ) ) {
 	 * Выводит уведомление об отсутствии автозагрузчика Composer.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
-	add_action( 'admin_notices', function (): void {
-		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Button visually impaired: не найден vendor/autoload.php. Выполните composer install.', 'button-visually-impaired' ) . '</p></div>';
-	} );
+	add_action(
+		'admin_notices',
+		function (): void {
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Button visually impaired: не найден vendor/autoload.php. Выполните composer install.', 'button-visually-impaired' ) . '</p></div>';
+		}
+	);
 
 	return;
 }
@@ -205,40 +206,6 @@ if ( ! is_readable( $bvi_autoload_path ) ) {
 require_once $bvi_autoload_path;
 
 unset( $bvi_autoload_path );
-
-if ( ! class_exists( 'BviContainer' ) ) {
-
-	/**
-	 * Хранилище контейнера BVI.
-	 *
-	 * @since 2.4.0
-	 */
-	final class BviContainer {
-
-		/**
-		 * Единственный экземпляр контейнера.
-		 *
-		 * @since 2.4.0
-		 * @var Container|null
-		 */
-		private static ?Container $instance = null;
-
-		/**
-		 * Получает или создаёт экземпляр контейнера.
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return Container
-		 */
-		public static function getInstance(): Container {
-			if ( null === self::$instance ) {
-				self::$instance = new Container();
-			}
-
-			return self::$instance;
-		}
-	}
-}
 
 if ( ! function_exists( 'bvi_get_container' ) ) {
 
@@ -250,7 +217,9 @@ if ( ! function_exists( 'bvi_get_container' ) ) {
 	 * @return Container
 	 */
 	function bvi_get_container(): Container {
-		return BviContainer::getInstance();
+		static $container = null;
+
+		return $container ??= new Container();
 	}
 }
 
@@ -262,23 +231,22 @@ if ( ! function_exists( 'bvi_render_boot_error' ) ) {
 	 * @since 2.4.0
 	 *
 	 * @param Throwable $error Ошибка.
-	 *
-	 * @return void
 	 */
 	function bvi_render_boot_error( Throwable $error ): void {
 		/**
 		 * Выводит уведомление об ошибке инициализации плагина.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
-		add_action( 'admin_notices', function () use ( $error ): void {
-			printf(
-				'<div class="notice notice-error is-dismissible"><p>Button visually impaired: %s</p></div>',
-				esc_html( $error->getMessage() )
-			);
-		} );
+		add_action(
+			'admin_notices',
+			function () use ( $error ): void {
+				printf(
+					'<div class="notice notice-error is-dismissible"><p>Button visually impaired: %s</p></div>',
+					esc_html( $error->getMessage() )
+				);
+			}
+		);
 	}
 }
 
@@ -288,8 +256,6 @@ if ( ! function_exists( 'bvi_boot_services' ) ) {
 	 * Регистрирует и инициализирует основные сервисы BVI.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
 	function bvi_boot_services(): void {
 		$container        = bvi_get_container();
@@ -306,14 +272,8 @@ if ( ! function_exists( 'bvi_register_lifecycle_hooks' ) ) {
 	 * Регистрирует activation/uninstall-хуки плагина.
 	 *
 	 * @since 2.4.0
-	 *
-	 * @return void
 	 */
 	function bvi_register_lifecycle_hooks(): void {
-		if ( false === get_option( BVI_OPTION_NAME ) ) {
-			bvi_activation_hook();
-		}
-
 		register_activation_hook( BVI_FILE, 'bvi_activation_hook' );
 		register_uninstall_hook( BVI_FILE, 'bvi_uninstall_hook' );
 	}
@@ -322,9 +282,61 @@ if ( ! function_exists( 'bvi_register_lifecycle_hooks' ) ) {
 /*
  * Запуск сервисов и регистрация lifecycle-хуков.
  */
+if ( ! function_exists( 'bvi_boot_modules' ) ) {
+
+	/**
+	 * Подключает внешние модули после загрузки всех плагинов.
+	 *
+	 * Основные сервисы к этому моменту уже запущены через bvi_boot_services().
+	 *
+	 * @since 2.4.0
+	 */
+	function bvi_boot_modules(): void {
+		try {
+			$container = bvi_get_container();
+
+			/**
+			 * Сторонний код регистрирует сервисы в общем контейнере.
+			 *
+			 * @since 2.4.0
+			 *
+			 * @param Container $container Контейнер плагина.
+			 */
+			do_action( 'bvi_register_services', $container );
+
+			/**
+			 * Список внешних модулей с методами register() и boot().
+			 *
+			 * @since 2.4.0
+			 *
+			 * @param array<int, object> $modules Модули.
+			 */
+			$modules = apply_filters( 'bvi_modules', [] );
+
+			foreach ( $modules as $module ) {
+				if ( is_object( $module ) && method_exists( $module, 'register' ) ) {
+					$module->register( $container );
+				}
+			}
+
+			foreach ( $modules as $module ) {
+				if ( is_object( $module ) && method_exists( $module, 'boot' ) ) {
+					$module->boot( $container );
+				}
+			}
+
+			do_action( 'bvi_loaded', $container );
+		} catch ( Throwable $error ) {
+			bvi_render_boot_error( $error );
+		}
+	}
+}
+
 try {
 	bvi_boot_services();
 	bvi_register_lifecycle_hooks();
 } catch ( Throwable $error ) {
 	bvi_render_boot_error( $error );
 }
+
+add_action( 'plugins_loaded', 'bvi_boot_modules', 20 );

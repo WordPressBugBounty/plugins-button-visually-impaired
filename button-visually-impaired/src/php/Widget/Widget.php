@@ -1,7 +1,5 @@
 <?php
 /**
- * Widget class.
- *
  * Виджет кнопки включения версии сайта для слабовидящих.
  *
  * @since   1.0.0
@@ -21,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( Widget::class ) ) {
 
 	/**
-	 * Класс Widget.
+	 * Выводит кнопку включения версии для слабовидящих и форму настройки виджета.
 	 *
 	 * @since 1.0.0
 	 */
@@ -59,19 +57,17 @@ if ( ! class_exists( Widget::class ) ) {
 		 *     @type bool   $bviShowIcon  Показывать ли иконку. По умолчанию true.
 		 *     @type bool   $bviShowText  Показывать ли текст. По умолчанию true.
 		 * }
-		 *
-		 * @return void
 		 */
-		public function widget( $args, $instance ) {
+		public function widget( $args, $instance ): void {
 			/** Этот фильтр описан в wp-includes/widgets/class-wp-widget-pages.php */
 			$title = apply_filters( 'widget_title', $instance['title'] ?? '' );
 			$text  = wp_strip_all_tags( (string) ( $instance['bviLinkText'] ?? '' ) );
 			$text  = '' !== $text ? $text : Helper::get_default_link_text();
 
 			$show_icon = (bool) ( $instance['bviShowIcon'] ?? true );
-			$show_text = (bool) ( $instance['bviShowText'] ?? true ) || ! $show_icon;
-			$color = Helper::sanitize_color( $instance['bviLinkColor'] ?? '', Helper::LINK_COLOR );
-			$bg    = Helper::sanitize_color( $instance['bviLinkBg'] ?? '', Helper::LINK_BG );
+			$show_text = ( $instance['bviShowText'] ?? true ) || ! $show_icon;
+			$color     = Helper::sanitize_color( $instance['bviLinkColor'] ?? '', Helper::LINK_COLOR );
+			$bg        = Helper::sanitize_color( $instance['bviLinkBg'] ?? '', Helper::LINK_BG );
 
 			echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Разметка задана темой.
 
@@ -79,11 +75,9 @@ if ( ! class_exists( Widget::class ) ) {
 				echo $args['before_title'] . $title . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Разметка задана темой.
 			}
 
-			printf(
-				'<div class="bvi-widget" style="%1$s">%2$s</div>',
-				esc_attr( sprintf( 'color:%1$s;background-color:%2$s;', $color, $bg ) ),
-				ButtonBlock::get_button( $show_text ? $text : '', $text, $show_icon ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Экранируется в ButtonBlock::get_button().
-			);
+			$style = 'color:' . $color . ';background-color:' . $bg . ';';
+
+			echo '<div class="bvi-widget" style="' . esc_attr( $style ) . '">' . ButtonBlock::get_button( $show_text ? $text : '', $text, $show_icon ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Цвета экранируются здесь, кнопка — в ButtonBlock::get_button().
 
 			echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Разметка задана темой.
 		}
@@ -104,10 +98,9 @@ if ( ! class_exists( Widget::class ) ) {
 		 *     @type bool   $bviShowText  Показывать ли текст.
 		 * }
 		 * @param array $old_instance Предыдущие настройки экземпляра.
-		 *
 		 * @return array Настройки экземпляра для сохранения.
 		 */
-		public function update( $new_instance, $old_instance ) {
+		public function update( $new_instance, $old_instance ): array {
 			$show_icon = ! empty( $new_instance['bviShowIcon'] );
 			$show_text = ! empty( $new_instance['bviShowText'] ) || ! $show_icon;
 
@@ -136,17 +129,15 @@ if ( ! class_exists( Widget::class ) ) {
 		 *     @type bool   $bviShowIcon  Показывать ли иконку. По умолчанию true.
 		 *     @type bool   $bviShowText  Показывать ли текст. По умолчанию true.
 		 * }
-		 *
-		 * @return void
 		 */
-		public function form( $instance ) {
+		public function form( $instance ): void {
 			$title = (string) ( $instance['title'] ?? '' );
 			$text  = (string) ( $instance['bviLinkText'] ?? '' );
 			$color = Helper::sanitize_color( $instance['bviLinkColor'] ?? '', Helper::LINK_COLOR );
 			$bg    = Helper::sanitize_color( $instance['bviLinkBg'] ?? '', Helper::LINK_BG );
 
 			$show_icon = (bool) ( $instance['bviShowIcon'] ?? true );
-			$show_text = (bool) ( $instance['bviShowText'] ?? true );
+			$show_text = $instance['bviShowText'] ?? true;
 
 			?>
 			<p>

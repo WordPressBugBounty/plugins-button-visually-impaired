@@ -1,0 +1,43 @@
+{
+  "name": "isvek/bvi",
+  "description": "Версия сайта для слабовидящих.",
+  "version": "2.5.0",
+  "type": "wordpress-plugin",
+  "authors": [
+    {
+      "name": "vek",
+      "email": "bvi@isvek.ru",
+      "homepage": "https://bvi.isvek.ru",
+      "role": "Developer"
+    }
+  ],
+  "license": "GPL-2.0-or-later",
+  "minimum-stability": "stable",
+  "autoload": {
+    "psr-4": {
+      "Bvi\\Plugin\\": "src/php/"
+    },
+    "files": [
+      "includes/functions.php"
+    ]
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "vendor-dir": "vendor"
+  },
+  "require": {
+    "php": ">=8.3",
+    "ext-json": "*"
+  },
+  "scripts": {
+    "composer-dump-autoload": [
+      "composer dump-autoload"
+    ],
+    "phpcs": [
+      "@php tools/phpcs/vendor/bin/phpcs"
+    ],
+    "phpcbf": [
+      "@php tools/phpcs/vendor/bin/phpcbf"
+    ]
+  }
+}

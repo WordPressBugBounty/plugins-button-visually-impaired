@@ -2,56 +2,42 @@
 /**
  * Страница настроек BVI.
  *
+ * Содержимое выводит React-приложение. Боковая колонка — о плагине и ссылки.
+ *
  * @since   2.4.0
  * @package Bvi\Plugin\Admin
  */
 
 defined( 'ABSPATH' ) || exit;
 
+$tab_current = isset( $tab_current ) ? sanitize_key( $tab_current ) : 'panel';
+
 ?>
 <div class="wrap">
-	<?php include BVI_DIR_PATH . 'templates/admin/html-admin-header.php'; ?>
+	<?php
+	if ( is_readable( BVI_DIR_PATH . 'templates/admin/html-admin-header.php' ) ) {
+		require BVI_DIR_PATH . 'templates/admin/html-admin-header.php';
+	}
+	?>
 	<hr class="wp-header-end">
 
-	<?php settings_errors(); ?>
-
-	<?php if ( isset( $_GET['bvi-reset'] ) && '1' === $_GET['bvi-reset'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Только показ уведомления после редиректа, данные не обрабатываются. ?>
-		<div class="notice notice-success is-dismissible">
-			<p><?php esc_html_e( 'Настройки сброшены к значениям по умолчанию.', 'button-visually-impaired' ); ?></p>
-		</div>
-	<?php endif; ?>
-
-	<div id="poststuff">
-		<div id="post-body" class="metabox-holder columns-2">
-			<?php include BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php'; ?>
-			<div id="postbox-container-2" class="postbox-container">
-				<div id="normal-sortables" class="meta-box-sortables ui-sortable">
-					<div class="postbox">
-						<div class="inside">
-							<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>" method="post">
-								<?php
-								settings_fields( BVI_OPTION_GROUP );
-								do_settings_sections( BVI_MENU_SLUG );
-								submit_button();
-								?>
-								<br class="clear">
-							</form>
-
-							<h2><?php esc_html_e( 'Сброс настроек', 'button-visually-impaired' ); ?></h2>
-							<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post"
-								onsubmit="return window.confirm( '<?php echo esc_js( __( 'Сбросить настройки плагина к значениям по умолчанию?', 'button-visually-impaired' ) ); ?>' );">
-								<input type="hidden" name="action" value="bvi_reset_settings">
-								<?php wp_nonce_field( 'bvi_reset_settings' ); ?>
-								<p class="description"><?php esc_html_e( 'Вернёт настройки внешнего вида, озвучки и панели к значениям по умолчанию. Значение «Плагин активен», а также настройки блоков и виджетов не изменятся.', 'button-visually-impaired' ); ?></p>
-								<p>
-									<button type="submit" class="button button-link-delete"><?php esc_html_e( 'Сбросить настройки', 'button-visually-impaired' ); ?></button>
-								</p>
-							</form>
-						</div>
-					</div>
+	<div class="bvi-settings-layout">
+		<div class="bvi-settings-content">
+			<div class="bvi-settings-card">
+				<div class="bvi-settings-app" data-tab="<?php echo esc_attr( $tab_current ); ?>">
+					<p class="bvi-settings-app-loading" role="status">
+						<span class="spinner is-active" aria-hidden="true"></span>
+						<?php esc_html_e( 'Загрузка настроек…', 'button-visually-impaired' ); ?>
+					</p>
 				</div>
 			</div>
 		</div>
-		<br class="clear">
+		<div class="bvi-settings-side">
+			<?php
+			if ( is_readable( BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php' ) ) {
+				require BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php';
+			}
+			?>
+		</div>
 	</div>
 </div>

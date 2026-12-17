@@ -1,6 +1,6 @@
 <?php
 /**
- * Logger — хелпер логирования в error_log
+ * Запись диагностических сообщений BVI в журнал PHP.
  *
  * Пишет только когда включён `WP_DEBUG_LOG` (стандартная WP-конвенция),
  * чтобы не засорять лог на продакшене без явного включения отладки.
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( Logger::class ) ) {
 
 	/**
-	 * Class Logger.
+	 * Записывает сообщения с указанием уровня, когда включён WP_DEBUG_LOG.
 	 *
 	 * @since 2.4.0
 	 */
@@ -31,8 +31,6 @@ if ( ! class_exists( Logger::class ) ) {
 		 *
 		 * @param string $message Текст сообщения.
 		 * @param array  $context Дополнительные данные (сериализуются в JSON).
-		 *
-		 * @return void
 		 */
 		public static function info( string $message, array $context = [] ): void {
 			self::write( 'INFO', $message, $context );
@@ -45,8 +43,6 @@ if ( ! class_exists( Logger::class ) ) {
 		 *
 		 * @param string $message Текст сообщения.
 		 * @param array  $context Дополнительные данные (сериализуются в JSON).
-		 *
-		 * @return void
 		 */
 		public static function warning( string $message, array $context = [] ): void {
 			self::write( 'WARNING', $message, $context );
@@ -59,8 +55,6 @@ if ( ! class_exists( Logger::class ) ) {
 		 *
 		 * @param string $message Текст сообщения.
 		 * @param array  $context Дополнительные данные (сериализуются в JSON).
-		 *
-		 * @return void
 		 */
 		public static function error( string $message, array $context = [] ): void {
 			self::write( 'ERROR', $message, $context );
@@ -74,8 +68,6 @@ if ( ! class_exists( Logger::class ) ) {
 		 * @param string $level Уровень (INFO/WARNING/ERROR).
 		 * @param string $message Текст сообщения.
 		 * @param array  $context Дополнительные данные (сериализуются в JSON).
-		 *
-		 * @return void
 		 */
 		private static function write( string $level, string $message, array $context ): void {
 			if ( ! defined( 'WP_DEBUG_LOG' ) || ! WP_DEBUG_LOG ) {

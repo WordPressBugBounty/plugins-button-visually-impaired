@@ -1,8 +1,6 @@
 <?php
 /**
- * Класс Setup
- *
- * Инициализация плагина: установка опций при активации, удаление при деинсталляции.
+ * Установка и удаление данных плагина.
  *
  * @since   2.4.0
  * @package Bvi\Plugin\Setup
@@ -12,177 +10,103 @@ declare( strict_types=1 );
 
 namespace Bvi\Plugin\Setup;
 
-use Bvi\Plugin\Widget\Widget;
+use Bvi\Plugin\Hooks\HookInterface;
+use Bvi\Plugin\Utils\Helper;
 
 defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( Setup::class ) ) {
 
 	/**
-	 * Класс Setup.
-	 *
-	 * Отвечает за жизненный цикл плагина: первичную установку и деинсталляцию.
+	 * Выполняет установку плагина и удаление его данных.
 	 *
 	 * @since 2.4.0
 	 */
-	class Setup {
+	readonly class Setup implements HookInterface {
 
 		/**
 		 * Регистрирует хуки жизненного цикла плагина.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function init(): void {
 			add_action( 'bvi_activation_hook', [ $this, 'install' ], 1 );
+
 			add_action( 'bvi_uninstall_hook', [ $this, 'uninstall' ], 1 );
-			add_action( 'init', [ $this, 'upgrade' ], 5 );
-
-			$this->register_widget();
 		}
 
 		/**
-		 * Регистрирует виджет BVI, если плагин активен в настройках.
+		 * Установка/обновление для текущего сайта.
+		 *
+		 * Использует опцию Helper::OPTION_VERSION_DB для отслеживания версии схемы.
+		 * Дефолтные значения опций берёт из фильтра `bvi_plugin_options`.
+		 * При первичной установке и обновлении версии БД дополняет опции
+		 * недостающими ключами из дефолтов, сохраняя уже сохранённые значения.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
-		 */
-		protected function register_widget(): void {
-			if ( ! filter_var( bvi_get_option( 'active' ), FILTER_VALIDATE_BOOLEAN ) ) {
-				return;
-			}
-
-			add_action( 'widgets_init', static function () {
-				register_widget( Widget::class );
-			} );
-		}
-
-		/**
-		 * Установка/обновление опций плагина.
-		 *
-		 * Использует опцию BVI_OPTION_VERSION_DB для отслеживания версии схемы.
-		 * Выполняется только при первичной установке или при повышении версии БД —
-		 * недостающие ключи добавляются к уже сохранённым настройкам без их перезаписи.
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function install(): void {
-			$current_version_db = get_option( BVI_OPTION_VERSION_DB, '0' );
+			$current_version_db = get_option( Helper::OPTION_VERSION_DB, '0' );
+			$new_version_db     = Helper::get_version_db();
 
-			if ( version_compare( BVI_VERSION_DB, (string) $current_version_db, '<=' ) ) {
-				return;
-			}
+			/**
+			 * Определяет опции плагина и значения по умолчанию для установки.
+			 * При деинсталляции перечисленные опции удаляются целиком.
+			 *
+			 * @since 2.5.0
+			 *
+			 * @param array<string, array> $options Карта имён опций и их значений по умолчанию.
+			 */
+			$site_defaults = apply_filters( 'bvi_plugin_options', [ BVI_OPTION_NAME => bvi_default_options() ] );
 
-			$option = wp_parse_args( (array) bvi_get_option(), bvi_default_options() );
+			if ( version_compare( $new_version_db, (string) $current_version_db, '>' ) ) {
+				if ( is_array( $site_defaults ) ) {
+					foreach ( $site_defaults as $option_name => $defaults ) {
+						if ( ! is_string( $option_name ) || '' === $option_name || ! is_array( $defaults ) ) {
+							continue;
+						}
 
-			bvi_update_option( $option );
-			update_option( BVI_OPTION_VERSION_DB, BVI_VERSION_DB, true );
-		}
+						$current = BVI_OPTION_NAME === $option_name ? bvi_get_option( '', [] ) : get_option( $option_name, [] );
+						$current = is_array( $current ) ? $current : [];
 
-		/**
-		 * Обновляет данные плагина до текущей версии схемы (BVI_VERSION_DB), если нужно.
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return void
-		 */
-		public function upgrade(): void {
-			$current = (string) get_option( BVI_OPTION_VERSION_DB, '0' );
+						$option = array_merge( $defaults, $current );
 
-			if ( version_compare( $current, BVI_VERSION_DB, '>=' ) ) {
-				return;
-			}
-
-			if ( version_compare( $current, '2', '<' ) ) {
-				$this->migrate_link_settings();
-			}
-
-			if ( version_compare( $current, '3', '<' ) ) {
-				$this->migrate_option_prefix();
-			}
-
-			update_option( BVI_OPTION_VERSION_DB, BVI_VERSION_DB, true );
-		}
-
-		/**
-		 * Переносит текст, цвет и фон кнопки из общих настроек плагина в существующие виджеты.
-		 *
-		 * Эти настройки убраны из страницы настроек: теперь их задают блок и виджет. Значения виджета
-		 * не перезаписываются, а удалённые ключи убираются из опции плагина.
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return void
-		 */
-		protected function migrate_link_settings(): void {
-			$stored = get_option( BVI_OPTION_NAME );
-
-			if ( ! is_array( $stored ) ) {
-				return;
-			}
-
-			$legacy = array_intersect_key( $stored, array_flip( [ 'bviLinkText', 'bviLinkColor', 'bviLinkBg' ] ) );
-
-			if ( empty( $legacy ) ) {
-				return;
-			}
-
-			$widgets = get_option( 'widget_bvi_widget' );
-
-			if ( is_array( $widgets ) ) {
-				foreach ( $widgets as $number => $instance ) {
-					if ( is_int( $number ) && is_array( $instance ) ) {
-						$widgets[ $number ] = $instance + $legacy;
+						if ( BVI_OPTION_NAME === $option_name ) {
+							bvi_update_option( $option );
+						} else {
+							update_option( $option_name, $option, true );
+						}
 					}
 				}
 
-				update_option( 'widget_bvi_widget', $widgets );
+				update_option( Helper::OPTION_VERSION_DB, $new_version_db, true );
 			}
-
-			update_option( BVI_OPTION_NAME, array_diff_key( $stored, $legacy ) );
 		}
 
 		/**
-		 * Убирает префикс `bvi` у ключей опции плагина: `bviActive` → `active`, `bviFontSize` → `fontSize` и т.д.
+		 * Деинсталляция для текущего сайта (wp_options).
 		 *
-		 * Выполняется после migrate_link_settings(), которая ещё читает старые ключи `bviLink*`.
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return void
-		 */
-		protected function migrate_option_prefix(): void {
-			$stored = get_option( BVI_OPTION_NAME );
-
-			if ( ! is_array( $stored ) ) {
-				return;
-			}
-
-			$migrated = [];
-
-			foreach ( $stored as $key => $value ) {
-				$new_key = is_string( $key ) && preg_match( '/^bvi([A-Z].*)$/', $key, $matches ) ? lcfirst( $matches[1] ) : $key;
-
-				$migrated[ $new_key ] = $value;
-			}
-
-			update_option( BVI_OPTION_NAME, $migrated );
-		}
-
-		/**
-		 * Удаление опций плагина.
+		 * Удаляет:
+		 * - опцию версии Helper::OPTION_VERSION_DB
+		 * - опции, перечисленные в фильтре `bvi_plugin_options`
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function uninstall(): void {
-			delete_option( BVI_OPTION_NAME );
-			delete_option( BVI_OPTION_VERSION_DB );
+			delete_option( Helper::OPTION_VERSION_DB );
+
+			/** Этот фильтр описан в Setup::install(). */
+			$site_options = apply_filters( 'bvi_plugin_options', [ BVI_OPTION_NAME => bvi_default_options() ] );
+
+			if ( is_array( $site_options ) ) {
+				foreach ( $site_options as $option_name => $defaults ) {
+					if ( ! is_string( $option_name ) || '' === $option_name || ! is_array( $defaults ) ) {
+						continue;
+					}
+
+					delete_option( $option_name );
+				}
+			}
 		}
 	}
 }

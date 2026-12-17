@@ -1,7 +1,5 @@
 <?php
 /**
- * HookInterface class.
- *
  * Контракт хуков, инициализируемых через `ServiceProvider::boot()`.
  *
  * @since   2.4.0
@@ -17,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! interface_exists( HookInterface::class ) ) {
 
 	/**
-	 * Контракт init-хуков плагина.
+	 * Определяет метод регистрации обработчиков WordPress.
 	 *
 	 * @since 2.4.0
 	 */
@@ -27,8 +25,6 @@ if ( ! interface_exists( HookInterface::class ) ) {
 		 * Регистрирует WordPress-хуки.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function init(): void;
 	}

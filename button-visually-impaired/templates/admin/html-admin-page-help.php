@@ -37,6 +37,10 @@ $faq = [
 		'a' => __( 'Озвучка зависит от браузера и операционной системы: в них должны быть установлены голоса для выбранного языка панели. В настройке «Голос синтезатора речи» можно указать имя или идентификатор голоса, пустое значение — автоматический выбор по языку. Если браузер не поддерживает синтез речи, кнопки озвучки будут недоступны.', 'button-visually-impaired' ),
 	],
 	[
+		'q' => __( 'Почему после включения версии видна только кнопка «Меню»?', 'button-visually-impaired' ),
+		'a' => __( 'На узком экране настройки спрятаны за кнопкой «Меню». В настройках плагина выберите «Сразу раскрывать меню настроек: Да»: размер шрифта, цвета и остальные кнопки появятся сразу, без кнопки «Меню».', 'button-visually-impaired' ),
+	],
+	[
 		'q' => __( 'Как скрыть панель настроек после включения версии?', 'button-visually-impaired' ),
 		'a' => __( 'Включите настройку «Скрыть панель настроек плагина»: вместо панели будет выводиться значок плагина.', 'button-visually-impaired' ),
 	],
@@ -60,16 +64,16 @@ $faq = [
 
 ?>
 <div class="wrap">
-	<?php include BVI_DIR_PATH . 'templates/admin/html-admin-header.php'; ?>
+	<?php
+	if ( is_readable( BVI_DIR_PATH . 'templates/admin/html-admin-header.php' ) ) {
+		require BVI_DIR_PATH . 'templates/admin/html-admin-header.php';
+	}
+	?>
 	<hr class="wp-header-end">
 
-	<div id="poststuff">
-		<div id="post-body" class="metabox-holder columns-2">
-			<?php include BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php'; ?>
-			<div id="postbox-container-2" class="postbox-container">
-				<div id="normal-sortables" class="meta-box-sortables ui-sortable">
-					<div class="postbox">
-						<div class="inside bvi-help">
+	<div class="bvi-settings-layout">
+		<div class="bvi-settings-content">
+			<div class="bvi-settings-card bvi-help">
 							<h2><?php esc_html_e( 'Быстрый старт', 'button-visually-impaired' ); ?></h2>
 							<ol>
 								<li>
@@ -245,11 +249,14 @@ $faq = [
 									</details>
 								<?php endforeach; ?>
 							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
-		<br class="clear">
+		<div class="bvi-settings-side">
+			<?php
+			if ( is_readable( BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php' ) ) {
+				require BVI_DIR_PATH . 'templates/admin/html-admin-sidebar.php';
+			}
+			?>
+		</div>
 	</div>
 </div>

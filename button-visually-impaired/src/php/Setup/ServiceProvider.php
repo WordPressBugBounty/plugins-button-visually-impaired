@@ -1,8 +1,9 @@
 <?php
 /**
- * ServiceProvider — регистратор и загрузчик сервисов
+ * Координатор доменных провайдеров сервисов.
  *
- * Формирует список сервисов плагина и регистрирует их в DI-контейнере.
+ * Подключает провайдеры плагина с учётом активного окружения (админка и REST),
+ * регистрирует сервисы в DI-контейнере и инициализирует активные компоненты.
  *
  * @since   2.4.0
  * @package Bvi\Plugin\Setup
@@ -12,28 +13,27 @@ declare( strict_types=1 );
 
 namespace Bvi\Plugin\Setup;
 
-defined( 'ABSPATH' ) || exit;
+use Bvi\Plugin\Setup\Providers\Admin\AdminServiceProvider;
+use Bvi\Plugin\Setup\Providers\Admin\SettingsTabsServiceProvider;
+use Bvi\Plugin\Setup\Providers\Blocks\ThemeBlocksServiceProvider;
+use Bvi\Plugin\Setup\Providers\Core\CoreServiceProvider;
+use Bvi\Plugin\Setup\Providers\Core\HooksServiceProvider;
+use Bvi\Plugin\Setup\Providers\RestApi\RestApiServiceProvider;
+use Bvi\Plugin\Setup\Providers\ServiceProviderInterface;
 
-use Bvi\Plugin\Admin\Admin;
-use Bvi\Plugin\Assets\AssetDataRegistry;
-use Bvi\Plugin\Assets\AssetRegistry;
-use Bvi\Plugin\Blocks\BlockTypes\ButtonBlock;
-use Bvi\Plugin\Blocks\BlockTypes\SpeechBlock;
-use Bvi\Plugin\Hooks\FrontendHook;
-use Bvi\Plugin\Utils\Notices;
-use RuntimeException;
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( ServiceProvider::class ) ) {
 
 	/**
-	 * Регистрирует и загружает сервисы плагина.
+	 * Управляет регистрацией и инициализацией доменных провайдеров в DI-контейнере.
 	 *
 	 * @since 2.4.0
 	 */
 	class ServiceProvider {
 
 		/**
-		 * Контейнер зависимостей.
+		 * Экземпляр DI-контейнера.
 		 *
 		 * @since 2.4.0
 		 * @var Container
@@ -41,67 +41,45 @@ if ( ! class_exists( ServiceProvider::class ) ) {
 		protected Container $container;
 
 		/**
-		 * Карта сервисов: алиас => FQCN.
+		 * Активные доменные провайдеры текущего запроса.
 		 *
 		 * @since 2.4.0
-		 * @var array<string, class-string>
+		 * @var list<ServiceProviderInterface>
 		 */
-		protected array $services = [];
+		private array $providers;
 
 		/**
-		 * Флаг: сервисы уже зарегистрированы.
+		 * Флаг регистрации сервисов.
 		 *
 		 * @since 2.4.0
 		 * @var bool
 		 */
-		protected bool $registered = false;
+		private bool $registered = false;
 
 		/**
-		 * Флаг: сервисы уже загружены.
+		 * Флаг инициализации сервисов.
 		 *
 		 * @since 2.4.0
 		 * @var bool
 		 */
-		protected bool $booted = false;
+		private bool $booted = false;
 
 		/**
-		 * Конструктор.
+		 * Конструктор класса ServiceProvider.
 		 *
 		 * @since 2.4.0
 		 *
-		 * @param Container $container Контейнер зависимостей.
+		 * @param Container $container Экземпляр DI-контейнера.
 		 */
 		public function __construct( Container $container ) {
 			$this->container = $container;
-
-			$this->register_core_services();
+			$this->providers = $this->create_providers();
 		}
 
 		/**
-		 * Формирует карту сервисов ядра плагина.
+		 * Регистрирует сервисы и загружаемые компоненты всех провайдеров в контейнере.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
-		 */
-		private function register_core_services(): void {
-			$this->services['setup']        = Setup::class;
-			$this->services['notices']      = Notices::class;
-			$this->services['admin']        = Admin::class;
-			$this->services['frontend']     = FrontendHook::class;
-			$this->services['assets']       = AssetRegistry::class;
-			$this->services['asset_data']   = AssetDataRegistry::class;
-			$this->services['button_block'] = ButtonBlock::class;
-			$this->services['speech_block'] = SpeechBlock::class;
-		}
-
-		/**
-		 * Регистрирует сервисы в контейнере (как singleton по алиасу).
-		 *
-		 * @since 2.4.0
-		 *
-		 * @return void
-		 * @throws RuntimeException Если сервис не удалось создать.
 		 */
 		public function register(): void {
 			if ( $this->registered ) {
@@ -110,36 +88,15 @@ if ( ! class_exists( ServiceProvider::class ) ) {
 
 			$this->registered = true;
 
-			foreach ( $this->services as $key => $service_class ) {
-				if ( $this->container->has( $key ) ) {
-					continue;
-				}
-
-				$this->container->singleton(
-					$key,
-					function ( Container $container ) use ( $service_class, $key ) {
-						$instance = $container->make( $service_class );
-
-						if ( ! is_object( $instance ) ) {
-							throw new RuntimeException(
-								sprintf( "Сервис '%s' (%s) не удалось создать.", esc_html( $key ), esc_html( $service_class ) )
-							);
-						}
-
-						return $instance;
-					}
-				);
+			foreach ( $this->providers as $provider ) {
+				$provider->register( $this->container );
 			}
 		}
 
 		/**
-		 * Инициализирует зарегистрированные сервисы (создаёт экземпляры через контейнер).
-		 *
-		 * Конструкторы сервисов сами регистрируют свои WordPress-хуки.
+		 * Инициализирует загружаемые компоненты всех активных провайдеров.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function boot(): void {
 			if ( $this->booted ) {
@@ -148,17 +105,27 @@ if ( ! class_exists( ServiceProvider::class ) ) {
 
 			$this->booted = true;
 
-			foreach ( $this->services as $key => $service_class ) {
-				if ( ! $this->container->has( $key ) ) {
-					continue;
-				}
-
-				$instance = $this->container->make( $key );
-
-				if ( is_object( $instance ) && method_exists( $instance, 'init' ) ) {
-					$instance->init();
-				}
+			foreach ( $this->providers as $provider ) {
+				$provider->boot( $this->container );
 			}
+		}
+
+		/**
+		 * Формирует список активных провайдеров для текущего запроса.
+		 *
+		 * @since 2.4.0
+		 *
+		 * @return list<ServiceProviderInterface>
+		 */
+		private function create_providers(): array {
+			return [
+				new CoreServiceProvider(),
+				new HooksServiceProvider(),
+				new AdminServiceProvider(),
+				new SettingsTabsServiceProvider(),
+				new ThemeBlocksServiceProvider(),
+				new RestApiServiceProvider(),
+			];
 		}
 	}
 }

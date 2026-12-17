@@ -1,6 +1,6 @@
 <?php
 /**
- * Container - контейнер зависимостей
+ * DI-контейнер плагина BVI.
  *
  * Реализует простой DI-контейнер: bind/singleton, создание через рефлексию,
  * кеширование резолвнутых экземпляров, хуки resolving, защита от циклов.
@@ -13,9 +13,6 @@ declare( strict_types=1 );
 
 namespace Bvi\Plugin\Setup;
 
-defined( 'ABSPATH' ) || exit;
-
-use Closure;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionFunction;
@@ -27,10 +24,12 @@ use Throwable;
 use TypeError;
 use UnexpectedValueException;
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( Container::class ) ) {
 
 	/**
-	 * Контейнер зависимостей.
+	 * Управляет регистрацией, созданием и жизненным циклом зависимостей плагина.
 	 *
 	 * @since 2.4.0
 	 */
@@ -38,6 +37,9 @@ if ( ! class_exists( Container::class ) ) {
 
 		/**
 		 * Хранилище для зарегистрированных сервисов (bind).
+		 *
+		 * Ключ: имя сервиса/класса.
+		 * Значение: callable, возвращающий объект.
 		 *
 		 * @since 2.4.0
 		 * @var array<string, callable>
@@ -47,6 +49,9 @@ if ( ! class_exists( Container::class ) ) {
 		/**
 		 * Хранилище для однократных (singleton) сервисов.
 		 *
+		 * Ключ: имя сервиса/класса.
+		 * Значение: callable (до первого make) или объект (после резолва).
+		 *
 		 * @since 2.4.0
 		 * @var array<string, callable|object>
 		 */
@@ -55,6 +60,9 @@ if ( ! class_exists( Container::class ) ) {
 		/**
 		 * Хранилище кешированных экземпляров (резолвнутые).
 		 *
+		 * Ключ: имя сервиса/класса.
+		 * Значение: объект либо null (если резолв завершился неуспешно).
+		 *
 		 * @since 2.4.0
 		 * @var array<string, object|null>
 		 */
@@ -62,6 +70,8 @@ if ( ! class_exists( Container::class ) ) {
 
 		/**
 		 * Хранилище коллбеков, выполняемых при резолве сервиса.
+		 *
+		 * Коллбек вызывается как callback( object $instance, Container $container ): void.
 		 *
 		 * @since 2.4.0
 		 * @var array<string, callable[]>
@@ -83,8 +93,6 @@ if ( ! class_exists( Container::class ) ) {
 		 *
 		 * @param string   $name Имя сервиса/класса.
 		 * @param callable $resolver Фабрика сервиса.
-		 *
-		 * @return void
 		 */
 		public function bind( string $name, callable $resolver ): void {
 			$this->instances[ $name ] = $resolver;
@@ -97,11 +105,20 @@ if ( ! class_exists( Container::class ) ) {
 		 *
 		 * @param string   $name Имя сервиса/класса.
 		 * @param callable $resolver Фабрика сервиса.
-		 *
-		 * @return void
 		 */
 		public function singleton( string $name, callable $resolver ): void {
 			$this->singletons[ $name ] = $resolver;
+		}
+
+		/**
+		 * Регистрирует класс как однократный сервис (singleton) по его FQCN.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @param class-string $class_name Имя класса.
+		 */
+		public function singleton_class( string $class_name ): void {
+			$this->singletons[ $class_name ] = fn(): ?object => $this->create_instance_by_name( $class_name );
 		}
 
 		/**
@@ -110,8 +127,7 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $name Имя сервиса/класса.
-		 *
-		 * @return bool
+		 * @return bool Зарегистрирован ли сервис в контейнере.
 		 */
 		public function has( string $name ): bool {
 			return isset( $this->instances[ $name ] ) || isset( $this->singletons[ $name ] );
@@ -123,8 +139,6 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $name Имя сервиса/класса.
-		 *
-		 * @return void
 		 */
 		public function remove( string $name ): void {
 			unset( $this->instances[ $name ], $this->singletons[ $name ], $this->resolved_instances[ $name ] );
@@ -137,8 +151,6 @@ if ( ! class_exists( Container::class ) ) {
 		 *
 		 * @param string   $name Имя сервиса/класса.
 		 * @param callable $callback Коллбек (object $instance, Container $container): void.
-		 *
-		 * @return void
 		 */
 		public function resolving( string $name, callable $callback ): void {
 			$this->resolving_callbacks[ $name ][] = $callback;
@@ -147,24 +159,40 @@ if ( ! class_exists( Container::class ) ) {
 		/**
 		 * Извлечение экземпляра по имени (service/class).
 		 *
+		 * @template T
+		 *
 		 * @since 2.4.0
 		 *
-		 * @param string $name Имя класса или сервиса.
-		 *
-		 * @return object|null
+		 * @param class-string<T>|string $name Имя класса или сервиса.
+		 * @return T|object|null Экземпляр сервиса или null при ошибке создания.
 		 */
 		public function make( string $name ): ?object {
 			if ( array_key_exists( $name, $this->resolved_instances ) ) {
+				/**
+				 * Экземпляр сервиса после разрешения зависимостей.
+				 *
+				 * @var T|object|null
+				 */
 				return $this->resolved_instances[ $name ];
 			}
 
-			if ( $name === self::class ) {
+			if ( self::class === $name ) {
+				/**
+				 * Экземпляр сервиса после разрешения зависимостей.
+				 *
+				 * @var T|object
+				 */
 				return $this;
 			}
 
 			if ( isset( $this->singletons[ $name ] ) ) {
 				$this->resolved_instances[ $name ] = $this->resolve_singleton( $name );
 
+				/**
+				 * Экземпляр сервиса после разрешения зависимостей.
+				 *
+				 * @var T|object|null
+				 */
 				return $this->resolved_instances[ $name ];
 			}
 
@@ -172,7 +200,12 @@ if ( ! class_exists( Container::class ) ) {
 				try {
 					$instance = $this->create_instance( $this->instances[ $name ] );
 				} catch ( Throwable $error ) {
-					_doing_it_wrong( __METHOD__, sprintf( "Не удалось создать сервис '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ), '2.4.0' );
+					_doing_it_wrong(
+						__METHOD__,
+						sprintf( "Не удалось создать сервис '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ),
+						'2.4.0'
+					);
+
 					$this->resolved_instances[ $name ] = null;
 
 					return null;
@@ -181,6 +214,11 @@ if ( ! class_exists( Container::class ) ) {
 				$this->resolved_instances[ $name ] = $instance;
 				$this->run_resolving_callbacks( $name, $instance );
 
+				/**
+				 * Экземпляр сервиса после разрешения зависимостей.
+				 *
+				 * @var T|object
+				 */
 				return $instance;
 			}
 
@@ -193,18 +231,140 @@ if ( ! class_exists( Container::class ) ) {
 					$this->run_resolving_callbacks( $name, $instance );
 				}
 
+				/**
+				 * Экземпляр сервиса после разрешения зависимостей.
+				 *
+				 * @var T|object|null
+				 */
 				return $instance;
 			} catch ( ReflectionException $error ) {
-				_doing_it_wrong( __METHOD__, sprintf( "Не удалось создать экземпляр класса '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ), '2.4.0' );
+				_doing_it_wrong(
+					__METHOD__,
+					sprintf( "Не удалось создать экземпляр класса '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ),
+					'2.4.0'
+				);
 				$this->resolved_instances[ $name ] = null;
 
 				return null;
 			} catch ( Throwable $error ) {
-				_doing_it_wrong( __METHOD__, sprintf( "Не удалось создать экземпляр класса '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ), '2.4.0' );
+				_doing_it_wrong(
+					__METHOD__,
+					sprintf( "Не удалось создать экземпляр класса '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ),
+					'2.4.0'
+				);
 				$this->resolved_instances[ $name ] = null;
 
 				return null;
 			}
+		}
+
+		/**
+		 * Получить список ключей всех зарегистрированных сервисов (bind + singleton).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return string[]
+		 */
+		public function get_keys(): array {
+			$keys = array_merge( array_keys( $this->instances ), array_keys( $this->singletons ) );
+			$keys = array_values( array_unique( $keys ) );
+			sort( $keys );
+
+			return $keys;
+		}
+
+		/**
+		 * Получить зарегистрированные bind-сервисы (ключ => callable).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array<string, callable>
+		 */
+		public function get_instances(): array {
+			return $this->instances;
+		}
+
+		/**
+		 * Получить зарегистрированные singleton-сервисы (ключ => callable|object).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array<string, callable|object>
+		 */
+		public function get_singletons(): array {
+			return $this->singletons;
+		}
+
+		/**
+		 * Получить кеш уже резолвнутых экземпляров (ключ => object|null).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array<string, object|null>
+		 */
+		public function get_resolved_instances(): array {
+			return $this->resolved_instances;
+		}
+
+		/**
+		 * Получить карту "зарегистрировано": ключ => тип (callable/class-name).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array<string, string>
+		 */
+		public function get_registered_map(): array {
+			$out = array_fill_keys( array_keys( $this->instances ), 'callable' );
+
+			foreach ( $this->singletons as $key => $resolver_or_instance ) {
+				$out[ $key ] = is_object( $resolver_or_instance ) ? get_class( $resolver_or_instance ) : 'callable';
+			}
+
+			ksort( $out );
+
+			return $out;
+		}
+
+		/**
+		 * Получить карту "резолвнуто": ключ => класс.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array<string, string>
+		 */
+		public function get_resolved_map(): array {
+			$out = [];
+
+			foreach ( $this->resolved_instances as $key => $instance ) {
+				if ( is_object( $instance ) ) {
+					$out[ $key ] = get_class( $instance );
+				}
+			}
+
+			foreach ( $this->singletons as $key => $resolver_or_instance ) {
+				if ( is_object( $resolver_or_instance ) ) {
+					$out[ $key ] = get_class( $resolver_or_instance );
+				}
+			}
+
+			ksort( $out );
+
+			return $out;
+		}
+
+		/**
+		 * Получить диагностический снимок контейнера.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return array{keys: string[], registered: array<string,string>, resolved: array<string,string>}
+		 */
+		public function get_snapshot(): array {
+			return [
+				'keys'       => $this->get_keys(),
+				'registered' => $this->get_registered_map(),
+				'resolved'   => $this->get_resolved_map(),
+			];
 		}
 
 		/**
@@ -213,7 +373,6 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $name Имя сервиса/класса.
-		 *
 		 * @return object|null
 		 */
 		protected function resolve_singleton( string $name ): ?object {
@@ -234,7 +393,11 @@ if ( ! class_exists( Container::class ) ) {
 
 				return $instance;
 			} catch ( Throwable $error ) {
-				_doing_it_wrong( __METHOD__, sprintf( "Не удалось создать singleton '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ), '2.4.0' );
+				_doing_it_wrong(
+					__METHOD__,
+					sprintf( "Не удалось создать singleton '%s'. Ошибка: %s", esc_html( $name ), esc_html( $error->getMessage() ) ),
+					'2.4.0'
+				);
 
 				return null;
 			}
@@ -247,8 +410,6 @@ if ( ! class_exists( Container::class ) ) {
 		 *
 		 * @param string $name Имя сервиса/класса.
 		 * @param object $instance Экземпляр сервиса.
-		 *
-		 * @return void
 		 */
 		protected function run_resolving_callbacks( string $name, object $instance ): void {
 			if ( empty( $this->resolving_callbacks[ $name ] ) ) {
@@ -266,7 +427,6 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $name Имя класса (FQCN).
-		 *
 		 * @return object|null
 		 * @throws ReflectionException Когда класс не найден/невалиден.
 		 */
@@ -274,7 +434,11 @@ if ( ! class_exists( Container::class ) ) {
 			if ( in_array( $name, $this->build_stack, true ) ) {
 				_doing_it_wrong(
 					__METHOD__,
-					sprintf( "Циклическая зависимость при создании класса '%s'. Стек: %s", esc_html( $name ), esc_html( implode( ' -> ', array_merge( $this->build_stack, [ $name ] ) ) ) ),
+					sprintf(
+						"Циклическая зависимость при создании класса '%s'. Стек: %s",
+						esc_html( $name ),
+						esc_html( implode( ' -> ', array_merge( $this->build_stack, [ $name ] ) ) )
+					),
 					'2.4.0'
 				);
 
@@ -305,7 +469,7 @@ if ( ! class_exists( Container::class ) ) {
 
 					$class_name = $this->extract_class_from_type( $type );
 
-					if ( is_string( $class_name ) && $class_name !== '' ) {
+					if ( is_string( $class_name ) && '' !== $class_name ) {
 						$dependency = $this->make( $class_name );
 
 						if ( null !== $dependency ) {
@@ -325,7 +489,12 @@ if ( ! class_exists( Container::class ) ) {
 
 						_doing_it_wrong(
 							__METHOD__,
-							sprintf( "Не удалось разрешить зависимость '%s' для параметра $%s в классе %s.", esc_html( $class_name ), esc_html( $parameter->getName() ), esc_html( $name ) ),
+							sprintf(
+								"Не удалось разрешить зависимость '%s' для параметра $%s в классе %s.",
+								esc_html( $class_name ),
+								esc_html( $parameter->getName() ),
+								esc_html( $name )
+							),
 							'2.4.0'
 						);
 
@@ -344,7 +513,11 @@ if ( ! class_exists( Container::class ) ) {
 
 					_doing_it_wrong(
 						__METHOD__,
-						sprintf( "Не удалось разрешить зависимость для параметра $%s в классе %s.", esc_html( $parameter->getName() ), esc_html( $name ) ),
+						sprintf(
+							'Не удалось разрешить зависимость для параметра $%s в классе %s.',
+							esc_html( $parameter->getName() ),
+							esc_html( $name )
+						),
 						'2.4.0'
 					);
 
@@ -354,7 +527,11 @@ if ( ! class_exists( Container::class ) ) {
 				try {
 					return $reflection->newInstanceArgs( $dependencies );
 				} catch ( TypeError $error ) {
-					_doing_it_wrong( __METHOD__, sprintf( "TypeError при создании класса '%s': %s", esc_html( $name ), esc_html( $error->getMessage() ) ), '2.4.0' );
+					_doing_it_wrong(
+						__METHOD__,
+						sprintf( "TypeError при создании класса '%s': %s", esc_html( $name ), esc_html( $error->getMessage() ) ),
+						'2.4.0'
+					);
 
 					return null;
 				}
@@ -369,25 +546,29 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param callable $resolver Фабрика сервиса.
-		 *
 		 * @return object
-		 * @throws UnexpectedValueException  Когда фабрика вернула не объект.
-		 * @throws RuntimeException          Когда фабрика выбросила исключение.
+		 * @throws UnexpectedValueException Когда фабрика вернула не объект.
+		 * @throws RuntimeException Когда фабрика выбросила исключение.
 		 */
 		protected function create_instance( callable $resolver ): object {
 			try {
-				$closure          = Closure::fromCallable( $resolver );
+				$closure          = $resolver( ... );
 				$reflection       = new ReflectionFunction( $closure );
 				$parameters_count = $reflection->getNumberOfParameters();
 				$instance         = $parameters_count > 0 ? $resolver( $this ) : $resolver();
 			} catch ( Throwable $error ) {
 				_doing_it_wrong( __METHOD__, sprintf( 'Исключение фабрики: %s', esc_html( $error->getMessage() ) ), '2.4.0' );
-				throw new RuntimeException( esc_html( $error->getMessage() ), 0, $error ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Сообщение экранировано, $error — предыдущее исключение цепочки, а не вывод.
+				throw new RuntimeException( $error->getMessage(), 0, $error ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 			}
 
 			if ( ! is_object( $instance ) ) {
 				_doing_it_wrong( __METHOD__, sprintf( 'Фабрика должна вернуть объект, возвращено: %s.', esc_html( gettype( $instance ) ) ), '2.4.0' );
-				throw new UnexpectedValueException( sprintf( 'Фабрика должна вернуть объект, возвращено: %s.', esc_html( gettype( $instance ) ) ) );
+				throw new UnexpectedValueException(
+					sprintf(
+						'Фабрика должна вернуть объект, возвращено: %s.',
+						esc_html( gettype( $instance ) )
+					)
+				);
 			}
 
 			return $instance;
@@ -396,10 +577,11 @@ if ( ! class_exists( Container::class ) ) {
 		/**
 		 * Извлечь имя класса из типа параметра конструктора (named/union/nullable).
 		 *
+		 * Возвращает первый попавшийся instantiable-кандидат (не builtin) или null.
+		 *
 		 * @since 2.4.0
 		 *
 		 * @param ReflectionType|null $type Тип параметра.
-		 *
 		 * @return string|null
 		 */
 		protected function extract_class_from_type( ?ReflectionType $type ): ?string {
@@ -432,8 +614,7 @@ if ( ! class_exists( Container::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param ReflectionType|null $type Тип параметра.
-		 *
-		 * @return bool
+		 * @return bool Допускает ли тип значение null.
 		 */
 		protected function type_allows_null( ?ReflectionType $type ): bool {
 			if ( null === $type ) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Класс Notices для управления административными уведомлениями
+ * Административные уведомления BVI.
  *
  * Позволяет добавлять уведомления в админке WordPress через option-хранилище:
  * - типы: error|warning|success|info,
@@ -21,14 +21,14 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( Notices::class ) ) {
 
 	/**
-	 * Класс Notices.
+	 * Хранит уведомления до показа в админке и удаляет их после вывода.
 	 *
 	 * @since 2.4.0
 	 */
 	class Notices {
 
 		/**
-		 * Имя option, где хранятся уведомления.
+		 * Имя опции для хранения уведомлений.
 		 *
 		 * @since 2.4.0
 		 * @var string
@@ -39,8 +39,6 @@ if ( ! class_exists( Notices::class ) ) {
 		 * Регистрирует хуки вывода уведомлений.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public function init(): void {
 			add_action( 'admin_notices', [ $this, 'display' ], 12 );
@@ -55,11 +53,9 @@ if ( ! class_exists( Notices::class ) ) {
 		 * @param string $notice Текст уведомления.
 		 * @param string $type Тип уведомления: 'error'|'warning'|'success'|'info'. По умолчанию 'error'.
 		 * @param bool   $dismissible Можно ли закрыть уведомление (is-dismissible). По умолчанию true.
-		 *
-		 * @return void
 		 */
 		public static function add( string $setting = '', string $notice = '', string $type = 'error', bool $dismissible = true ): void {
-			if ( $setting === '' || $notice === '' ) {
+			if ( '' === $setting || '' === $notice ) {
 				return;
 			}
 
@@ -79,8 +75,6 @@ if ( ! class_exists( Notices::class ) ) {
 		 * Выводит все накопленные уведомления и очищает хранилище.
 		 *
 		 * @since 2.4.0
-		 *
-		 * @return void
 		 */
 		public static function display(): void {
 			$notices = get_option( self::$option_name, [] );
@@ -94,16 +88,11 @@ if ( ! class_exists( Notices::class ) ) {
 				$dismissible = isset( $notice['dismissible'] ) ? (string) $notice['dismissible'] : '';
 				$message     = isset( $notice['notice'] ) ? (string) $notice['notice'] : '';
 
-				if ( $message === '' ) {
+				if ( '' === $message ) {
 					continue;
 				}
 
-				printf(
-					'<div class="notice notice-%1$s %2$s"><p>%3$s</p></div>',
-					esc_attr( $type ),
-					esc_attr( $dismissible ),
-					esc_html( $message )
-				);
+				echo '<div class="notice notice-' . esc_attr( $type ) . ' ' . esc_attr( $dismissible ) . '"><p>' . esc_html( $message ) . '</p></div>';
 			}
 
 			update_option( self::$option_name, [] );
@@ -115,11 +104,9 @@ if ( ! class_exists( Notices::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $setting Ключ уведомления.
-		 *
-		 * @return void
 		 */
 		public static function get( string $setting = '' ): void {
-			if ( $setting === '' ) {
+			if ( '' === $setting ) {
 				return;
 			}
 
@@ -134,13 +121,8 @@ if ( ! class_exists( Notices::class ) ) {
 			$dismissible = isset( $notice['dismissible'] ) ? (string) $notice['dismissible'] : '';
 			$message     = isset( $notice['notice'] ) ? (string) $notice['notice'] : '';
 
-			if ( $message !== '' ) {
-				printf(
-					'<div class="notice notice-%1$s %2$s"><p>%3$s</p></div>',
-					esc_attr( $type ),
-					esc_attr( $dismissible ),
-					esc_html( $message )
-				);
+			if ( '' !== $message ) {
+				echo '<div class="notice notice-' . esc_attr( $type ) . ' ' . esc_attr( $dismissible ) . '"><p>' . esc_html( $message ) . '</p></div>';
 			}
 
 			update_option( self::$option_name, [] );

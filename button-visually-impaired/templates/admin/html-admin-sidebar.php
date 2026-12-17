@@ -36,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 					</li>
 					<li>
 						<i aria-hidden="true" class="dashicons dashicons-external"></i>
-						<a href="https://wordpress.org/support/plugin/button-visually-impaired/" rel="noopener noreferrer" target="_blank"><?php esc_html_e( 'Wordpress Форум', 'button-visually-impaired' ); ?></a>
+						<a href="https://wordpress.org/support/plugin/button-visually-impaired/" rel="noopener noreferrer" target="_blank"><?php esc_html_e( 'WordPress Форум', 'button-visually-impaired' ); ?></a>
 					</li>
 					<li>
 						<i aria-hidden="true" class="dashicons dashicons-external"></i>

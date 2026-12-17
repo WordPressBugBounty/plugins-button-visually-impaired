@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Button visually impaired 2.4.0\n"
+"Project-Id-Version: Button visually impaired 2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: isvek <bvi@isvek.ru>\n"
 "Language-Team: veks bvi@isvek.ru\n"
@@ -20,154 +20,152 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
-#: src/php/Admin/Admin.php:111
+#: src/php/Services/Settings/SettingsSchema.php:193
 msgid "Внешний вид версии сайта для слабовидящих"
 msgstr "The appearance of the version of the site for the visually impaired"
 
-#: src/php/Admin/Admin.php:116
+#: src/php/Services/Settings/SettingsSchema.php:195
 msgid "Плагин активен"
 msgstr "Plugin is active"
 
-#: src/php/Admin/Admin.php:118
-#: src/php/Admin/Admin.php:177
-#: src/php/Admin/Admin.php:184
-#: src/php/Admin/Admin.php:197
-#: src/php/Admin/Admin.php:204
-#: src/php/Admin/Admin.php:211
-#: src/php/Admin/Admin.php:225
+#: src/php/Services/Settings/SettingsSchema.php:341
 msgid "Нет"
 msgstr "No"
 
-#: src/php/Admin/Admin.php:118
-#: src/php/Admin/Admin.php:177
-#: src/php/Admin/Admin.php:184
-#: src/php/Admin/Admin.php:197
-#: src/php/Admin/Admin.php:204
-#: src/php/Admin/Admin.php:211
-#: src/php/Admin/Admin.php:225
+#: src/php/Services/Settings/SettingsSchema.php:342
 msgid "Да"
 msgstr "Yes"
 
-#: src/php/Admin/Admin.php:122
+#: src/php/Services/Settings/SettingsSchema.php:198
 msgid "Цветовая гамма"
 msgstr "Color spectrum"
 
-#: src/php/Admin/Admin.php:125
+#: src/php/Services/Settings/SettingsSchema.php:200
 msgid "Белым по черному"
 msgstr "White on black"
 
-#: src/php/Admin/Admin.php:126
+#: src/php/Services/Settings/SettingsSchema.php:201
 msgid "Черным по белому"
 msgstr "Black on white"
 
-#: src/php/Admin/Admin.php:127
+#: src/php/Services/Settings/SettingsSchema.php:202
 msgid "Темно-синим по голубому"
 msgstr "Dark blue on blue"
 
-#: src/php/Admin/Admin.php:128
+#: src/php/Services/Settings/SettingsSchema.php:203
 msgid "Коричневым по бежевому"
 msgstr "Brown on beige"
 
-#: src/php/Admin/Admin.php:129
+#: src/php/Services/Settings/SettingsSchema.php:204
 msgid "Зеленым по темно-коричневому"
 msgstr "Green on dark brown"
 
-#: src/php/Admin/Admin.php:134
+#: src/php/Services/Settings/SettingsSchema.php:207
 msgid "Размер шрифта"
 msgstr "Font size"
 
-#: src/php/Admin/Admin.php:136
+#: src/php/Services/Settings/SettingsSchema.php:207
 msgid "Значение в пикселях."
 msgstr "The value is in pixels."
 
-#: src/php/Admin/Admin.php:141
+#: src/php/Services/Settings/SettingsSchema.php:210
 msgid "Шрифт"
 msgstr "Font"
 
-#: src/php/Admin/Admin.php:144
+#: src/php/Services/Settings/SettingsSchema.php:212
 msgid "Без засечек - Arial"
 msgstr "Sans Serif - Arial"
 
-#: src/php/Admin/Admin.php:145
+#: src/php/Services/Settings/SettingsSchema.php:213
 msgid "С засечками - Times New Roman"
 msgstr "Serif - Times New Roman"
 
-#: src/php/Admin/Admin.php:150
+#: src/php/Services/Settings/SettingsSchema.php:218
 msgid "Межбуквенный интервал"
 msgstr "Letter spacing"
 
-#: src/php/Admin/Admin.php:153
-#: src/php/Admin/Admin.php:160
+#: src/php/Services/Settings/SettingsSchema.php:220
+#: src/php/Services/Settings/SettingsSchema.php:230
 msgid "Одинарный"
 msgstr "Single"
 
-#: src/php/Admin/Admin.php:153
-#: src/php/Admin/Admin.php:160
+#: src/php/Services/Settings/SettingsSchema.php:221
+#: src/php/Services/Settings/SettingsSchema.php:231
 msgid "Полуторный"
 msgstr "One and a half"
 
-#: src/php/Admin/Admin.php:153
-#: src/php/Admin/Admin.php:160
+#: src/php/Services/Settings/SettingsSchema.php:222
+#: src/php/Services/Settings/SettingsSchema.php:232
 msgid "Двойной"
 msgstr "Double"
 
-#: src/php/Admin/Admin.php:157
+#: src/php/Services/Settings/SettingsSchema.php:228
 msgid "Междустрочный интервал"
 msgstr "Line spacing"
 
-#: src/php/Admin/Admin.php:164
+#: src/php/Services/Settings/SettingsSchema.php:238
 msgid "Адаптация изображений"
 msgstr "Adapting images"
 
-#: src/php/Admin/Admin.php:167
+#: src/php/Services/Settings/SettingsSchema.php:240
 msgid "Изображения включены"
 msgstr "Images enable"
 
-#: src/php/Admin/Admin.php:168
+#: src/php/Services/Settings/SettingsSchema.php:241
 msgid "Изображения отключены"
 msgstr "Images disabled"
 
-#: src/php/Admin/Admin.php:169
+#: src/php/Services/Settings/SettingsSchema.php:242
 msgid "Серая гамма"
 msgstr "Gray scale"
 
-#: src/php/Admin/Admin.php:174
+#: src/php/Services/Settings/SettingsSchema.php:245
 msgid "Включить перезагрузку страницы"
 msgstr "Enable page reload"
 
-#: src/php/Admin/Admin.php:176
+#: src/php/Services/Settings/SettingsSchema.php:245
 msgid "При переходе на обычную версию сайта текущая страница будет презагружена."
 msgstr "When switching to the regular version of the site, the current page will be reloaded."
 
-#: src/php/Admin/Admin.php:181
+#: src/php/Services/Settings/SettingsSchema.php:246
 msgid "Включить синтез речи"
 msgstr "Enable speech synthesis"
 
-#: src/php/Admin/Admin.php:183
+#: src/php/Services/Settings/SettingsSchema.php:246
 msgid "Синтезатор речи озвучит вслух изменения настроек отображения, которые произведёт пользователь."
 msgstr "The synthesizer will read aloud the changes to the display settings that the user will make."
 
-#: src/php/Admin/Admin.php:194
+#: src/php/Services/Settings/SettingsSchema.php:248
 msgid "Включить встроенные элементы"
 msgstr "Include inline elements"
 
-#: src/php/Admin/Admin.php:201
+#: src/php/Services/Settings/SettingsSchema.php:249
 msgid "Скрыть панель настроек плагина"
 msgstr "Hide plugin settings panel"
 
-#: src/php/Admin/Admin.php:208
+#: src/php/Services/Settings/SettingsSchema.php:250
 msgid "Зафиксировать панель настроек плагина в верхней части страницы"
 msgstr "Freeze the plugin settings panel to the top of the page"
 
-#: src/php/Admin/Admin.php:210
+#: src/php/Services/Settings/SettingsSchema.php:253
 msgid "Панель настроек плагина для пользователя будет зафиксирована в верхней части при прокрутке страницы."
 msgstr "The plugin settings panel for the user will be fixed at the top when scrolling down the page."
 
-#: src/php/Admin/Admin.php:215
+#: src/php/Services/Settings/SettingsSchema.php:254
+msgid "Сразу раскрывать меню настроек"
+msgstr "Show the settings controls right away"
+
+#: src/php/Services/Settings/SettingsSchema.php:254
+msgid "Посетитель сразу видит размер шрифта, цвета и остальные кнопки, без кнопки «Меню». Если выбрать «Нет», на узком экране сначала видна только кнопка «Меню»."
+msgstr "The visitor immediately sees the font size, colors and the other buttons, without a Menu button. Choose No to show only the Menu button first on a narrow screen."
+
+#: src/php/Services/Settings/SettingsSchema.php:251
 msgid "Язык панели"
 msgstr "Panel language"
 
-#: src/php/Admin/Admin.php:256
+#: src/php/Admin/Admin.php:88
+#: src/php/Admin/Admin.php:117
+#: src/php/Services/Settings/SettingsSchema.php:47
 msgid "Настройки"
 msgstr "Settings"
 
@@ -184,8 +182,8 @@ msgid "Документация"
 msgstr "Documentation"
 
 #: templates/admin/html-admin-sidebar.php:39
-msgid "Wordpress Форум"
-msgstr "Wordpress Forum"
+msgid "WordPress Форум"
+msgstr "WordPress Forum"
 
 #: templates/admin/html-admin-sidebar.php:43
 msgid "Github Форум"
@@ -215,7 +213,7 @@ msgstr "Feedback form"
 msgid "Перейти"
 msgstr "Go to"
 
-#: src/php/Utils/Helper.php:215
+#: src/php/Utils/Helper.php:234
 msgid "Версия сайта для слабовидящих"
 msgstr "Site version for visually impaired"
 
@@ -244,23 +242,23 @@ msgstr "Veks"
 msgid "https://github.com/veks"
 msgstr "https://github.com/veks"
 
-#: src/php/Admin/Admin.php:188
+#: src/php/Services/Settings/SettingsSchema.php:247
 msgid "Голос синтезатора речи"
 msgstr "Speech synthesizer voice"
 
-#: src/php/Admin/Admin.php:190
+#: src/php/Services/Settings/SettingsSchema.php:247
 msgid "Идентификатор (voiceURI) или имя голоса браузера. Оставьте пустым, чтобы голос выбирался автоматически по языку панели."
 msgstr "The voiceURI or name of a browser voice. Leave empty to pick the voice automatically by the panel language."
 
-#: src/php/Admin/Admin.php:217
+#: src/php/Services/Settings/SettingsSchema.php:251
 msgid "Язык интерфейса панели и голосовых сообщений."
 msgstr "Language of the panel interface and voice messages."
 
-#: src/php/Admin/Admin.php:222
+#: src/php/Services/Settings/SettingsSchema.php:252
 msgid "Показывать ссылку на bvi.isvek.ru"
 msgstr "Show the link to bvi.isvek.ru"
 
-#: src/php/Admin/Admin.php:224
+#: src/php/Services/Settings/SettingsSchema.php:252
 msgid "Ссылка на сайт плагина отображается в окне настроек панели."
 msgstr "The link to the plugin website is shown in the panel settings window."
 
@@ -285,20 +283,20 @@ msgid "Цвет фона:"
 msgstr "Background color:"
 
 #: src/php/Widget/Widget.php:155
-#: src/js/blocks/button/components/inspector-controls.js:32
+#: src/js/client/blocks/button/components/inspector-controls.js:32
 msgid "Показывать иконку"
 msgstr "Show icon"
 
 #: src/php/Widget/Widget.php:159
-#: src/js/blocks/button/components/inspector-controls.js:50
+#: src/js/client/blocks/button/components/inspector-controls.js:50
 msgid "Показывать текст"
 msgstr "Show text"
 
-#: src/php/Admin/Admin.php:264
+#: src/php/Admin/Admin.php:96
 msgid "Инструкция и FAQ"
 msgstr "Instructions and FAQ"
 
-#: src/php/Admin/Admin.php:265
+#: src/php/Admin/Admin.php:97
 msgid "Инструкция"
 msgstr "Instructions"
 
@@ -343,6 +341,14 @@ msgid "Озвучка зависит от браузера и операцион
 msgstr "Speech depends on the browser and the operating system: they must have voices installed for the selected panel language. In the “Speech synthesizer voice” setting you can specify a voice name or identifier; an empty value means automatic selection by language. If the browser does not support speech synthesis, the speech buttons will be unavailable."
 
 #: templates/admin/html-admin-page-help.php:40
+msgid "Почему после включения версии видна только кнопка «Меню»?"
+msgstr "Why is only the Menu button visible after the version is turned on?"
+
+#: templates/admin/html-admin-page-help.php:41
+msgid "На узком экране настройки спрятаны за кнопкой «Меню». В настройках плагина выберите «Сразу раскрывать меню настроек: Да»: размер шрифта, цвета и остальные кнопки появятся сразу, без кнопки «Меню»."
+msgstr "On a narrow screen the controls are hidden behind the Menu button. In the plugin settings choose “Show the settings controls right away: Yes”: the font size, colors and the other buttons appear immediately, without a Menu button."
+
+#: templates/admin/html-admin-page-help.php:44
 msgid "Как скрыть панель настроек после включения версии?"
 msgstr "How do I hide the settings panel after the version is turned on?"
 
@@ -527,27 +533,19 @@ msgstr "In a theme template"
 msgid "Так можно сделать озвучиваемым всё содержимое записи или страницы:"
 msgstr "This is how to make all the content of a post or page spoken:"
 
-#: src/php/Admin/Admin.php:388
-msgid "Недостаточно прав для выполнения этого действия."
-msgstr "You are not allowed to perform this action."
-
-#: templates/admin/html-admin-page-settings.php:20
+#: src/php/Services/Settings/SettingsSchema.php:98
 msgid "Настройки сброшены к значениям по умолчанию."
 msgstr "The settings have been reset to the defaults."
 
-#: templates/admin/html-admin-page-settings.php:40
+#: src/js/client/admin/settings-app/settings/app.js:220
 msgid "Сброс настроек"
 msgstr "Reset settings"
 
-#: templates/admin/html-admin-page-settings.php:42
+#: src/js/client/admin/settings-app/settings/app.js:166
 msgid "Сбросить настройки плагина к значениям по умолчанию?"
 msgstr "Reset the plugin settings to the defaults?"
 
-#: templates/admin/html-admin-page-settings.php:45
-msgid "Вернёт настройки внешнего вида, озвучки и панели к значениям по умолчанию. Значение «Плагин активен», а также настройки блоков и виджетов не изменятся."
-msgstr "Returns the appearance, speech and panel settings to the defaults. The “Plugin is active” value and the settings of blocks and widgets will not change."
-
-#: templates/admin/html-admin-page-settings.php:47
+#: src/js/client/admin/settings-app/settings/app.js:225
 msgid "Сбросить настройки"
 msgstr "Reset settings"
 
@@ -560,15 +558,15 @@ msgid "На странице настроек внизу нажмите «Сбр
 msgstr "At the bottom of the settings page press “Reset settings” and confirm the action. The settings return to the defaults; “Plugin is active” and the settings of blocks and widgets will not change."
 
 #: templates/admin/html-admin-page-help.php:100
-#: src/js/blocks/speech/edit.js:28
+#: src/js/client/blocks/speech/edit.js:28
 msgid "Озвучиваемый текст"
 msgstr "Speech text"
 
-#: src/js/blocks/speech/components/inspector-controls.js:13
+#: src/js/client/blocks/speech/components/inspector-controls.js:13
 msgid "Озвучка"
 msgstr "Speech"
 
-#: src/js/blocks/speech/components/inspector-controls.js:15
+#: src/js/client/blocks/speech/components/inspector-controls.js:15
 msgid "Содержимое блока можно прослушать: когда посетитель включает версию для слабовидящих и синтез речи, над блоком появляются кнопки «Воспроизвести», «Пауза», «Продолжить» и «Стоп»."
 msgstr "The block content can be listened to: when a visitor turns on the version for the visually impaired and speech synthesis, the “Play”, “Pause”, “Resume” and “Stop” buttons appear above the block."
 
@@ -665,28 +663,28 @@ msgid "Кнопка на сайте выводится, только когда 
 msgstr "The button is shown on the site only when the plugin is enabled in the settings (“Plugin is active: Yes”). Block settings open in the right panel: the “Settings” and “Styles” tabs."
 
 #. translators: 1: минимально необходимая версия PHP, 2: версия PHP на сервере.
-#: button-visually-impaired.php:174
+#: button-visually-impaired.php:175
 #, php-format
 msgid "Для работы плагина Button visually impaired требуется минимум версия %1$s PHP. У Вас %2$s PHP версия."
 msgstr "Button visually impaired requires at least PHP version %1$s. You have PHP version %2$s."
 
-#: button-visually-impaired.php:198
+#: button-visually-impaired.php:199
 msgid "Button visually impaired: не найден vendor/autoload.php. Выполните composer install."
 msgstr "Button visually impaired: vendor/autoload.php was not found. Run composer install."
 
-#: src/php/Admin/Admin.php:152
+#: src/php/Services/Settings/SettingsSchema.php:224
 msgid "Задайте расстояние между буквами, так называемую «разрядку»."
 msgstr "Set the distance between letters, the so-called letter spacing."
 
-#: src/php/Admin/Admin.php:159
+#: src/php/Services/Settings/SettingsSchema.php:234
 msgid "Задайте вертикальное расстояние между строками."
 msgstr "Set the vertical distance between lines."
 
-#: src/php/Admin/Admin.php:196
+#: src/php/Services/Settings/SettingsSchema.php:248
 msgid "Встроенные элементы — это компонент HTML-элемента, который позволяет встраивать документы, видео, карты и интерактивные медиафайлы на страницу."
 msgstr "Embedded elements are an HTML element component that lets you embed documents, videos, maps and interactive media into a page."
 
-#: src/php/Admin/Admin.php:203
+#: src/php/Services/Settings/SettingsSchema.php:249
 msgid "Панель настроек плагина для пользователя скроется, когда пользователь включит версию вашего сайта для слабовидящих, вместо неё будет выводиться иконка плагина."
 msgstr "The plugin settings panel will be hidden for the user when they turn on the version of your site for the visually impaired; the plugin icon will be shown instead."
 
@@ -706,98 +704,140 @@ msgstr "donation"
 msgid "Спасибо за использование Button visually impaired!"
 msgstr "Thank you for using Button visually impaired!"
 
-#: src/js/blocks/button/components/inspector-controls.js:29
+#: src/js/client/blocks/button/components/inspector-controls.js:29
 msgid "Настройки кнопки"
 msgstr "Button settings"
 
-#: src/js/blocks/button/components/inspector-controls.js:38
+#: src/js/client/blocks/button/components/inspector-controls.js:38
 msgid "Размер иконки"
 msgstr "Icon size"
 
-#: src/js/blocks/button/components/inspector-controls.js:39
+#: src/js/client/blocks/button/components/inspector-controls.js:39
 msgid "В размерах шрифта кнопки: 2 — вдвое больше текста."
 msgstr "In button font sizes: 2 means twice the text size."
 
-#: src/js/blocks/button/components/inspector-controls.js:56
+#: src/js/client/blocks/button/components/inspector-controls.js:56
 msgid "Текст кнопки"
 msgstr "Button text"
 
-#: src/js/blocks/button/components/inspector-controls.js:57
+#: src/js/client/blocks/button/components/inspector-controls.js:57
 msgid "Оставьте пустым, чтобы использовать текст по умолчанию."
 msgstr "Leave empty to use the default text."
 
-#: src/js/blocks/button/components/inspector-controls.js:67
+#: src/js/client/blocks/button/components/inspector-controls.js:67
 msgid "Цвета при наведении"
 msgstr "Hover colors"
 
-#: src/js/blocks/button/components/inspector-controls.js:71
+#: src/js/client/blocks/button/components/inspector-controls.js:71
 msgid "Цвет текста"
 msgstr "Text color"
 
-#: src/js/blocks/button/components/inspector-controls.js:76
+#: src/js/client/blocks/button/components/inspector-controls.js:76
 msgid "Цвет фона"
 msgstr "Background color"
 
-#: src/js/blocks/button/components/plugin-notice.js:24
+#: src/js/client/blocks/button/components/plugin-notice.js:24
 msgid "Открыть настройки"
 msgstr "Open settings"
 
-#: src/js/blocks/button/components/plugin-notice.js:26
+#: src/js/client/blocks/button/components/plugin-notice.js:26
 msgid "Плагин не включён в настройках BVI: на сайте кнопка не отображается."
 msgstr "The plugin is not enabled in the BVI settings: the button is not shown on the site."
 
-#: src/js/blocks/button/block.json
+#: src/js/client/blocks/button/block.json
 msgctxt "block title"
 msgid "Кнопка для слабовидящих"
 msgstr "Button for the visually impaired"
 
-#: src/js/blocks/button/block.json
+#: src/js/client/blocks/button/block.json
 msgctxt "block description"
 msgid "Кнопка включает версию сайта для слабовидящих. Отображается на сайте, когда плагин включён в настройках BVI."
 msgstr "The button turns on the version of the site for the visually impaired. It is shown on the site when the plugin is enabled in the BVI settings."
 
-#: src/js/blocks/button/block.json
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/button/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block keyword"
 msgid "bvi"
 msgstr "bvi"
 
-#: src/js/blocks/button/block.json
+#: src/js/client/blocks/button/block.json
 msgctxt "block keyword"
 msgid "слабовидящих"
 msgstr "visually impaired"
 
-#: src/js/blocks/button/block.json
+#: src/js/client/blocks/button/block.json
 msgctxt "block keyword"
 msgid "доступность"
 msgstr "accessibility"
 
-#: src/js/blocks/button/block.json
+#: src/js/client/blocks/button/block.json
 msgctxt "block keyword"
 msgid "accessibility"
 msgstr "accessibility"
 
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block title"
 msgid "Озвучиваемый текст"
 msgstr "Speech text"
 
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block description"
 msgid "Контейнер, содержимое которого посетитель может прослушать: в версии для слабовидящих над блоком появляются кнопки озвучки."
 msgstr "A container whose content a visitor can listen to: in the version for the visually impaired, speech buttons appear above the block."
 
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block keyword"
 msgid "озвучка"
 msgstr "speech"
 
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block keyword"
 msgid "синтез речи"
 msgstr "speech synthesis"
 
-#: src/js/blocks/speech/block.json
+#: src/js/client/blocks/speech/block.json
 msgctxt "block keyword"
 msgid "speech"
 msgstr "speech"
+
+#: src/php/RestApi/Base/RestApiController.php:70
+msgid "Неверный или отсутствующий nonce."
+msgstr "Invalid or missing nonce."
+
+#: src/php/RestApi/Settings/SettingsController.php:112
+msgid "Недостаточно прав для изменения настроек."
+msgstr "You do not have permission to change the settings."
+
+#: src/php/RestApi/Settings/SettingsController.php:140
+msgid "Некорректные значения настроек."
+msgstr "The settings values are invalid."
+
+#: src/php/Services/Settings/SettingsSchema.php:65
+#: src/js/client/admin/settings-app/settings/app.js:153
+msgid "Не удалось сохранить настройки."
+msgstr "The settings could not be saved."
+
+#: src/php/Services/Settings/SettingsSchema.php:73
+msgid "Настройки сохранены."
+msgstr "Settings saved."
+
+#: src/php/Services/Settings/SettingsSchema.php:90
+#: src/js/client/admin/settings-app/settings/app.js:181
+msgid "Не удалось сбросить настройки."
+msgstr "The settings could not be reset."
+
+#: templates/admin/html-admin-page-settings.php:24
+msgid "Загрузка настроек…"
+msgstr "Loading settings…"
+
+#: src/js/client/admin/settings-app/settings/app.js:64
+msgid "Не удалось загрузить настройки."
+msgstr "The settings could not be loaded."
+
+#: src/js/client/admin/settings-app/settings/app.js:222
+msgid "Сброс возвращает внешний вид, озвучку и панель к значениям по умолчанию. Значение «Плагин активен», а также настройки блоков и виджетов не изменятся."
+msgstr "Reset returns the appearance, speech and panel to the defaults. The “Plugin is active” value and the block and widget settings do not change."
+
+#: src/js/client/admin/settings-app/settings/app.js:232
+msgid "Сохранить изменения"
+msgstr "Save changes"

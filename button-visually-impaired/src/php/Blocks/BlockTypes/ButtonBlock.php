@@ -1,8 +1,8 @@
 <?php
 /**
- * Класс ButtonBlock — блок «Кнопка для слабовидящих».
+ * Динамический блок «Кнопка для слабовидящих».
  *
- * Серверный (динамический) блок: выводит ссылку `.bvi-open`, которая включает
+ * Выводит кнопку `.bvi-open`, которая включает
  * версию сайта для слабовидящих, так же как шорткод `[bvi]` и виджет.
  *
  * @since   2.4.0
@@ -21,14 +21,14 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( ButtonBlock::class ) ) {
 
 	/**
-	 * Блок кнопки включения версии для слабовидящих.
+	 * Формирует кнопку для блока Gutenberg, шорткода и виджета.
 	 *
 	 * @since 2.4.0
 	 */
 	class ButtonBlock extends AbstractBlock {
 
 		/**
-		 * Название блока (директория внутри assets/blocks с block.json).
+		 * Название блока, используемое при регистрации.
 		 *
 		 * @since 2.4.0
 		 * @var string
@@ -44,11 +44,10 @@ if ( ! class_exists( ButtonBlock::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @param string $text       Необязательно. Текст кнопки. Пустая строка — без текста. По умолчанию пустая строка.
+		 * @param string $text Необязательно. Текст кнопки. Пустая строка — без текста. По умолчанию пустая строка.
 		 * @param string $aria_label Необязательно. Название кнопки для скринридеров, когда текста нет.
 		 *                           По умолчанию текст кнопки по умолчанию.
-		 * @param bool   $show_icon  Необязательно. Показывать ли иконку. По умолчанию true.
-		 *
+		 * @param bool   $show_icon Необязательно. Показывать ли иконку. По умолчанию true.
 		 * @return string HTML кнопки.
 		 */
 		public static function get_button( string $text = '', string $aria_label = '', bool $show_icon = true ): string {
@@ -56,18 +55,16 @@ if ( ! class_exists( ButtonBlock::class ) ) {
 				$text = '' !== $aria_label ? $aria_label : Helper::get_default_link_text();
 			}
 
-			$label = '';
+			$icon  = $show_icon ? Helper::get_icon_eye() : '';
+			$label = '' !== $text ? '<span>' . esc_html( $text ) . '</span>' : '';
 
 			if ( '' === $text ) {
-				$label = sprintf( ' aria-label="%s"', esc_attr( '' !== $aria_label ? $aria_label : Helper::get_default_link_text() ) );
+				$accessible_name = '' !== $aria_label ? $aria_label : Helper::get_default_link_text();
+
+				return '<button type="button" class="bvi-open" aria-label="' . esc_attr( $accessible_name ) . '">' . $icon . '</button>';
 			}
 
-			return sprintf(
-				'<button type="button" class="bvi-open"%1$s>%2$s%3$s</button>',
-				$label,
-				$show_icon ? Helper::get_icon_eye() : '',
-				'' !== $text ? '<span>' . esc_html( $text ) . '</span>' : ''
-			);
+			return '<button type="button" class="bvi-open">' . $icon . $label . '</button>';
 		}
 
 		/**
@@ -78,19 +75,18 @@ if ( ! class_exists( ButtonBlock::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @param array         $attributes Атрибуты блока.
-		 * @param string        $content    Содержимое блока.
-		 * @param WP_Block|null $block      Экземпляр блока.
-		 *
+		 * @param array    $attributes Атрибуты блока, переданные из редактора.
+		 * @param string   $content Содержимое блока.
+		 * @param WP_Block $block Объект блока.
 		 * @return string HTML кнопки или пустая строка.
 		 */
-		protected function render( array $attributes, string $content, ?WP_Block $block ): string {
+		protected function render( array $attributes, string $content, WP_Block $block ): string {
 			if ( ! $this->is_plugin_active() ) {
 				return '';
 			}
 
 			$show_icon = (bool) ( $attributes['showIcon'] ?? true );
-			$show_text = (bool) ( $attributes['showText'] ?? true ) || ! $show_icon;
+			$show_text = ( $attributes['showText'] ?? true ) || ! $show_icon;
 			$text      = trim( wp_strip_all_tags( (string) ( $attributes['text'] ?? '' ) ) );
 			$text      = '' !== $text ? $text : Helper::get_default_link_text();
 			$icon_size = max( 0.5, min( 6.0, (float) ( $attributes['iconSize'] ?? 2 ) ) );
@@ -111,11 +107,13 @@ if ( ! class_exists( ButtonBlock::class ) ) {
 				$style    .= ';--bvi-button-hover-bg:' . $hover_bg;
 			}
 
-			return sprintf(
-				'<div %1$s>%2$s</div>',
-				get_block_wrapper_attributes( [ 'class' => implode( ' ', $classes ), 'style' => $style ] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Экранируется в get_block_wrapper_attributes().
-				self::get_button( $show_text ? $text : '', $text, $show_icon ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Экранируется в ButtonBlock::get_button().
-			);
+			$wrapper_attributes = [
+				'data-block-id' => $attributes['blockId'],
+				'class'         => implode( ' ', $classes ),
+				'style'         => $style,
+			];
+
+			return '<div ' . get_block_wrapper_attributes( $wrapper_attributes ) . '>' . self::get_button( $show_text ? $text : '', $text, $show_icon ) . '</div>';
 		}
 
 		/**
@@ -123,7 +121,7 @@ if ( ! class_exists( ButtonBlock::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return bool
+		 * @return bool Включена ли панель в настройках плагина.
 		 */
 		protected function is_plugin_active(): bool {
 			return filter_var( bvi_get_option( 'active' ), FILTER_VALIDATE_BOOLEAN );

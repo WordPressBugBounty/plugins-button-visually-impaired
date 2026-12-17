@@ -1,9 +1,6 @@
 <?php
 /**
- * Класс Helper — набор вспомогательных методов плагина
- *
- * Урезанная версия по мотивам Strt\Plugin\Utils\Helper — только то, что
- * реально нужно BVI (пути, URL, версия, slug/handle).
+ * Общие параметры и пути плагина BVI.
  *
  * @since   2.4.0
  * @package Bvi\Plugin\Utils
@@ -18,11 +15,35 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( Helper::class ) ) {
 
 	/**
-	 * Класс Helper.
+	 * Предоставляет пути, URL, версии ассетов и общие параметры BVI.
 	 *
 	 * @since 2.4.0
 	 */
 	class Helper {
+
+		/**
+		 * Префикс REST и JS-глобалов плагина.
+		 *
+		 * @since 2.4.0
+		 * @var string
+		 */
+		public const string NAMESPACE = 'bvi';
+
+		/**
+		 * Имя опции версии схемы данных.
+		 *
+		 * @since 2.5.0
+		 * @var string
+		 */
+		public const string OPTION_VERSION_DB = BVI_OPTION_VERSION_DB;
+
+		/**
+		 * Каталог собранных пакетов относительно корня плагина.
+		 *
+		 * @since 2.5.0
+		 * @var string
+		 */
+		public const string PACKAGES_PATH = 'assets/client/packages';
 
 		/**
 		 * Цвет текста кнопки по умолчанию.
@@ -30,7 +51,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 * @var string
 		 */
-		public const LINK_COLOR = '#ffffff';
+		public const string LINK_COLOR = '#ffffff';
 
 		/**
 		 * Цвет фона кнопки по умолчанию.
@@ -38,14 +59,14 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 * @var string
 		 */
-		public const LINK_BG = '#e53935';
+		public const string LINK_BG = '#e53935';
 
 		/**
 		 * Возвращает человекочитаемое имя плагина.
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return string
+		 * @return string Название плагина из BVI_NAME.
 		 */
 		public static function get_name(): string {
 			return BVI_NAME;
@@ -56,7 +77,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return string
+		 * @return string Путь к основному файлу плагина.
 		 */
 		public static function get_file(): string {
 			return BVI_FILE;
@@ -68,8 +89,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь внутри плагина.
-		 *
-		 * @return string
+		 * @return string Абсолютный путь внутри каталога плагина.
 		 */
 		public static function get_dir_path( string $path = '' ): string {
 			return trailingslashit( BVI_DIR_PATH ) . ltrim( $path, '/' );
@@ -81,8 +101,10 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь внутри плагина.
-		 *
 		 * @return string
+		 *
+		 * @example
+		 * Helper::get_dir_url( 'assets/js/bvi.js' );
 		 */
 		public static function get_dir_url( string $path = '' ): string {
 			return trailingslashit( BVI_URL ) . ltrim( $path, '/' );
@@ -94,8 +116,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь к CSS-файлу.
-		 *
-		 * @return string
+		 * @return string Абсолютный URL ресурса из assets/css/.
 		 */
 		public static function get_dir_url_css( string $path = '' ): string {
 			return self::get_dir_url( 'assets/css/' . ltrim( $path, '/' ) );
@@ -107,8 +128,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь к JS-файлу.
-		 *
-		 * @return string
+		 * @return string Абсолютный URL ресурса из assets/js/.
 		 */
 		public static function get_dir_url_js( string $path = '' ): string {
 			return self::get_dir_url( 'assets/js/' . ltrim( $path, '/' ) );
@@ -119,7 +139,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return string
+		 * @return string Идентификатор меню плагина.
 		 */
 		public static function get_slug(): string {
 			return BVI_MENU_SLUG;
@@ -133,8 +153,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string|null $handle Суффикс handle (опционально).
-		 *
-		 * @return string
+		 * @return string Идентификатор ресурса с префиксом BVI.
 		 */
 		public static function handle( ?string $handle = null ): string {
 			return $handle ? self::get_slug() . '-' . $handle : self::get_slug();
@@ -145,10 +164,47 @@ if ( ! class_exists( Helper::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return string
+		 * @return string Версия плагина.
 		 */
 		public static function get_version(): string {
 			return BVI_VERSION;
+		}
+
+		/**
+		 * Возвращает версию схемы данных плагина.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return string Версия БД.
+		 */
+		public static function get_version_db(): string {
+			return BVI_VERSION_DB;
+		}
+
+		/**
+		 * Возвращает версию локального файла: версия плагина и время изменения.
+		 *
+		 * @since 2.4.0
+		 *
+		 * @param string $relative_path Путь относительно каталога плагина.
+		 * @return string Версия плагина с отметкой времени файла, если файл доступен.
+		 */
+		public static function get_asset_version( string $relative_path ): string {
+			$file  = self::get_dir_path( $relative_path );
+			$mtime = is_readable( $file ) ? (int) filemtime( $file ) : 0;
+
+			return $mtime > 0 ? self::get_version() . '.' . $mtime : self::get_version();
+		}
+
+		/**
+		 * Возвращает capability страниц и REST настроек плагина.
+		 *
+		 * @since 2.4.0
+		 *
+		 * @return string Право доступа к настройкам BVI.
+		 */
+		public static function get_capability(): string {
+			return 'administrator';
 		}
 
 		/**
@@ -157,8 +213,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь внутри assets/blocks.
-		 *
-		 * @return string
+		 * @return string Абсолютный путь внутри assets/blocks/.
 		 */
 		public static function get_blocks_dir_path( string $path = '' ): string {
 			return self::get_dir_path( 'assets/blocks/' . ltrim( $path, '/' ) );
@@ -170,8 +225,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 * @since 2.4.0
 		 *
 		 * @param string $path Относительный путь внутри assets/blocks.
-		 *
-		 * @return string
+		 * @return string URL ресурса блока.
 		 */
 		public static function get_blocks_url_path( string $path = '' ): string {
 			return self::get_dir_url( 'assets/blocks/' . ltrim( $path, '/' ) );
@@ -193,15 +247,47 @@ if ( ! class_exists( Helper::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @param mixed  $value         Проверяемое значение.
+		 * @param mixed  $value Проверяемое значение.
 		 * @param string $default_color Цвет по умолчанию (hex).
-		 *
 		 * @return string Цвет в формате #rgb или #rrggbb.
 		 */
 		public static function sanitize_color( mixed $value, string $default_color ): string {
 			$color = sanitize_hex_color( is_scalar( $value ) ? (string) $value : '' );
 
-			return $color ? $color : $default_color;
+			return $color ?: $default_color;
+		}
+
+		/**
+		 * Возвращает nonce для REST API (`X-WP-Nonce`).
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return string Токен для запросов к REST API WordPress.
+		 */
+		public static function get_rest_nonce(): string {
+			return wp_create_nonce( 'wp_rest' );
+		}
+
+		/**
+		 * Проверяет, что текущий запрос — REST настроек плагина.
+		 *
+		 * @since 2.5.0
+		 *
+		 * @return bool Относится ли запрос к маршрутам настроек BVI.
+		 */
+		public static function is_settings_rest_request(): bool {
+			$route = '/' . self::NAMESPACE . '/v1/settings';
+
+			if ( isset( $_GET['rest_route'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- маршрут только читается.
+				$rest_route = '/' . ltrim( (string) wp_unslash( $_GET['rest_route'] ), '/' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+				return str_starts_with( $rest_route, $route );
+			}
+
+			$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+
+			return str_contains( $path, '/' . rest_get_url_prefix() . $route );
 		}
 
 		/**
@@ -220,7 +306,7 @@ if ( ! class_exists( Helper::class ) ) {
 		 *
 		 * @since 2.4.0
 		 *
-		 * @return string
+		 * @return string Идентификатор категории блоков BVI.
 		 */
 		public static function get_block_category_slug(): string {
 			return self::get_slug();

@@ -1,8 +1,6 @@
 <?php
 /**
- * FrontendHook class.
- *
- * Шорткод и загрузка переводов на фронтенде.
+ * Шорткод и виджет кнопки BVI.
  *
  * @since   1.0.0
  * @package Bvi\Plugin\Hooks
@@ -13,14 +11,14 @@ declare( strict_types=1 );
 namespace Bvi\Plugin\Hooks;
 
 use Bvi\Plugin\Blocks\BlockTypes\ButtonBlock;
-use Bvi\Plugin\Utils\Helper;
+use Bvi\Plugin\Widget\Widget;
 
 defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( FrontendHook::class ) ) {
 
 	/**
-	 * Класс FrontendHook.
+	 * Регистрирует шорткод и виджет при включённой панели BVI.
 	 *
 	 * @since 1.0.0
 	 */
@@ -30,13 +28,21 @@ if ( ! class_exists( FrontendHook::class ) ) {
 		 * Регистрирует WordPress-хуки.
 		 *
 		 * @since 1.0.0
-		 *
-		 * @return void
 		 */
 		public function init(): void {
 			if ( filter_var( bvi_get_option( 'active' ), FILTER_VALIDATE_BOOLEAN ) ) {
 				add_shortcode( 'bvi', [ $this, 'shortcode' ] );
+				add_action( 'widgets_init', [ $this, 'register_widget' ] );
 			}
+		}
+
+		/**
+		 * Регистрирует виджет кнопки BVI.
+		 *
+		 * @since 2.5.0
+		 */
+		public function register_widget(): void {
+			register_widget( Widget::class );
 		}
 
 		/**
@@ -55,7 +61,6 @@ if ( ! class_exists( FrontendHook::class ) ) {
 		 *     @type string $color      Необязательно. Цвет текста в формате #rgb или #rrggbb. По умолчанию белый.
 		 *     @type string $background Необязательно. Цвет фона в формате #rgb или #rrggbb. По умолчанию красный.
 		 * }
-		 *
 		 * @return string HTML кнопки.
 		 */
 		public function shortcode( array|string $attributes ): string {
@@ -83,11 +88,13 @@ if ( ! class_exists( FrontendHook::class ) ) {
 				$style .= 'background-color:' . $bg . ';';
 			}
 
-			return sprintf(
-				'<span class="bvi-shortcode"%1$s>%2$s</span>',
-				'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
-				ButtonBlock::get_button( $text, '', $show_icon ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			);
+			$button = ButtonBlock::get_button( $text, '', $show_icon );
+
+			if ( '' !== $style ) {
+				return '<span class="bvi-shortcode" style="' . esc_attr( $style ) . '">' . $button . '</span>';
+			}
+
+			return '<span class="bvi-shortcode">' . $button . '</span>';
 		}
 	}
 }
